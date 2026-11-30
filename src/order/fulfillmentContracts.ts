@@ -111,6 +111,9 @@ export interface AdminFulfillmentListItem {
   readonly createdAt: string;
   readonly updatedAt: string;
   readonly requiresPickupCode: boolean;
+  /** F28-02 — additive paid-but-unfulfilled / hold-released exception (never "Awaiting payment"). */
+  readonly fulfillmentException?: 'PAID_HOLD_RELEASED' | 'PAID_UNFULFILLED' | null;
+  readonly holdReason?: string | null;
 }
 
 export interface AdminFulfillmentListResponse {

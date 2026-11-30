@@ -22,6 +22,7 @@ export const RESERVED_SALES_POINT_SLUGS = [
   'pickup',
   'post-kiosk',
   'post-kiosk-failure',
+  'q',
   'receipt-recovery',
   'recovery',
   'reset-password',

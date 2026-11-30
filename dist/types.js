@@ -54,4 +54,9 @@ export var RetentionClass;
     RetentionClass["GOVERNANCE"] = "GOVERNANCE";
     RetentionClass["RUNTIME"] = "RUNTIME";
 })(RetentionClass || (RetentionClass = {}));
+/**
+ * Marketing QR HSS wire contracts (G12-G25) live in `./marketing-qr` and are
+ * re-exported from the package index / `pi-kiosk-shared/marketing-qr`.
+ * Prefer those barrels over duplicating DTOs in this file.
+ */
 //# sourceMappingURL=types.js.map

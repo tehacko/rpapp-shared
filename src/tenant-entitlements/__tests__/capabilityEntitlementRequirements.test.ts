@@ -510,6 +510,27 @@ describe('many-to-many (no bijection claim)', () => {
     );
   });
 
+  it('AG9a: marketing:qr:* Cap→block maps to analytics_overview (ALL; not unmapped)', () => {
+    const marketingQrCaps = [
+      'marketing:qr:sources:read',
+      'marketing:qr:sources:manage',
+      'marketing:qr:report:read',
+      'marketing:qr:privacy:manage',
+    ] as const;
+    const expected = {
+      kind: 'blocks' as const,
+      blockKeys: ['analytics_overview'],
+      match: 'ALL' as const,
+    };
+    for (const cap of marketingQrCaps) {
+      expect(requiredBlocksForCapability(cap)).toEqual(expected);
+      expect(requiredBlocksForCapability(cap).kind).not.toBe('unmapped');
+    }
+    expect(capabilitiesRequiringBlock('analytics_overview')).toEqual(
+      expect.arrayContaining([...marketingQrCaps]),
+    );
+  });
+
   it('does not claim one-to-one invertibility', () => {
     const forDonation = capabilitiesRequiringBlock('donation');
     const forInventory = capabilitiesRequiringBlock('inventory_management');

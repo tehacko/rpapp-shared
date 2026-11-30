@@ -190,6 +190,11 @@
             "import": "./dist/refund/index.js",
             "require": "./dist/refund/index.js"
         },
+        "./marketing-qr": {
+            "types": "./dist/marketing-qr/index.d.ts",
+            "import": "./dist/marketing-qr/index.js",
+            "require": "./dist/marketing-qr/index.js"
+        },
         "./order/fulfillmentContracts": {
             "types": "./dist/order/fulfillmentContracts.d.ts",
             "import": "./dist/order/fulfillmentContracts.js",

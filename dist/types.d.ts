@@ -173,7 +173,6 @@ export interface SalesPoint {
     name: string;
     /** Optional per-locale display-name overrides; null when none stored. */
     nameLocales?: LocalizedNameMap | null;
-    location: string;
     description?: string;
     /** Optional per-locale description overrides; null when none stored. */
     descriptionLocales?: LocalizedTextMap | null;
@@ -339,7 +338,6 @@ export interface ApiResponse<T> {
 export interface KioskRuntimeStatus {
     id: number;
     name: string;
-    location: string;
     online: boolean;
     lastSeen: Date;
     salesToday: number;
@@ -519,4 +517,9 @@ export interface VisibilityToggleRequest {
 export interface ProductClickRequest {
     kioskId: number;
 }
+/**
+ * Marketing QR HSS wire contracts (G12-G25) live in `./marketing-qr` and are
+ * re-exported from the package index / `pi-kiosk-shared/marketing-qr`.
+ * Prefer those barrels over duplicating DTOs in this file.
+ */
 //# sourceMappingURL=types.d.ts.map

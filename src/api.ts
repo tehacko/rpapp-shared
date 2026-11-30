@@ -96,6 +96,18 @@ export const API_ENDPOINTS = {
   ADMIN_LOGS: '/api/admin/logs',
   ADMIN_CATEGORIES: '/api/v1/admin/categories',
 
+  // Marketing QR (HSS v1.3) — admin + public
+  ADMIN_MARKETING_QR_SOURCES: '/api/v1/admin/marketing-sources',
+  ADMIN_MARKETING_QR_SOURCE: '/api/v1/admin/marketing-sources/:sourceId',
+  ADMIN_MARKETING_QR_SOURCE_REPORT: '/api/v1/admin/marketing-sources/:sourceId/report',
+  ADMIN_MARKETING_QR_TENANT_REPORT: '/api/v1/admin/marketing-sources/report',
+  ADMIN_MARKETING_QR_PRIVACY_STATUS: '/api/v1/admin/marketing-qr/privacy/status',
+  ADMIN_MARKETING_QR_PRIVACY_ACTIVATE: '/api/v1/admin/marketing-qr/privacy/activate',
+  PUBLIC_MARKETING_QR_QUALIFY: '/api/v1/public/marketing-qr/qualify',
+  PUBLIC_MARKETING_QR_LANDING_LOAD: '/api/v1/public/marketing-qr/landing-load',
+  /** Root public resolver (not under /api/v1). */
+  PUBLIC_MARKETING_QR_RESOLVE: '/q/:sourceId',
+
   // System endpoints
   HEALTH: '/health',
   HEALTH_PAYMENT_PROVIDERS: '/health/payment-providers',

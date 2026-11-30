@@ -724,9 +724,9 @@ export const AUDIT_EVENT_DESCRIPTIONS: Record<AuditEventCode, LocalizedLabel> = 
     sk: 'Zapíše sa automaticky, keď platba prejde do nového stavu (zaplatené, zrušené atď.). Jeden riadok za zmenu stavu. Keď sa zápis nepodarí, platba sa aj tak zmení.',
   },
   'payment.eshop_hold.released_conflict': {
-    en: 'Recorded when a paid online-shop order cannot take stock because the hold was already released. One line per payment. A later retry reuses that line.',
-    cs: 'Zapíše se, když zaplacená objednávka z e-shopu nemůže odebrat sklad, protože rezervace už byla uvolněna. Jeden řádek za platbu. Pozdější opakování použije stejný řádek.',
-    sk: 'Zapíše sa, keď zaplatená objednávka z e-shopu nemôže odobrať sklad, pretože rezervácia už bola uvoľnená. Jeden riadok za platbu. Neskoršie opakovanie použije ten istý riadok.',
+    en: 'Recorded when a paid online-shop order cannot take stock because the hold was already released. Exactly one line per payment (database-enforced). Concurrent retries reuse that line.',
+    cs: 'Zapíše se, když zaplacená objednávka z e-shopu nemůže odebrat sklad, protože rezervace už byla uvolněna. Přesně jeden řádek za platbu (vynuceno databází). Souběžná opakování použijí stejný řádek.',
+    sk: 'Zapíše sa, keď zaplatená objednávka z e-shopu nemôže odobrať sklad, pretože rezervácia už bola uvoľnená. Presne jeden riadok za platbu (vynútené databázou). Súbežné opakovania použijú ten istý riadok.',
   },
   'payment.admin_manual_complete': {
     en: 'Recorded when an admin marks a pending bank-transfer order as paid at the counter. One line per successful mark (idempotent replays reuse the same line).',

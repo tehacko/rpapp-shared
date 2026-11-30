@@ -28,6 +28,7 @@ const CUSTOMER_PWA_RESERVED_FIRST_SEGMENTS = [
   'pickup',
   'post-kiosk',
   'post-kiosk-failure',
+  'q',
   'receipt-recovery',
   'recovery',
   'reset-password',

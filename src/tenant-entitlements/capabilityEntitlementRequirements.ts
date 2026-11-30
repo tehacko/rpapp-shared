@@ -284,6 +284,10 @@ export const CAPABILITY_ENTITLEMENT_LIVE_IDS_SNAPSHOT: readonly string[] = [
     "loyalty:profiling:consent",
     "loyalty:reports:read",
     "loyalty:wallet:read",
+    "marketing:qr:privacy:manage",
+    "marketing:qr:report:read",
+    "marketing:qr:sources:manage",
+    "marketing:qr:sources:read",
     "ops:accounting-export:create",
     "ops:accounting-export:read",
     "ops:branding:manage",
@@ -918,6 +922,19 @@ const AUTHORING_REQUIREMENT_SEED: readonly AuthoringRequirementSeed[] = [
   {
     authoringTokens: [
       "analytics:mission-control:read/export",
+    ],
+    requiredBlockKeys: [
+      "analytics_overview",
+    ] as const satisfies readonly EntitlementBlockKey[],
+    match: 'ALL',
+  },
+  // Marketing QR (AG9a Cap→block) — reuse analytics_overview; no new EntitlementBlockKey
+  {
+    authoringTokens: [
+      "marketing:qr:sources:read",
+      "marketing:qr:sources:manage",
+      "marketing:qr:report:read",
+      "marketing:qr:privacy:manage",
     ],
     requiredBlockKeys: [
       "analytics_overview",

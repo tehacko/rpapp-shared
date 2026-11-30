@@ -74,6 +74,16 @@ export declare const API_ENDPOINTS: {
     readonly ADMIN_KIOSK_DETAILS: "/api/v1/admin/sales-points/:id";
     readonly ADMIN_LOGS: "/api/admin/logs";
     readonly ADMIN_CATEGORIES: "/api/v1/admin/categories";
+    readonly ADMIN_MARKETING_QR_SOURCES: "/api/v1/admin/marketing-sources";
+    readonly ADMIN_MARKETING_QR_SOURCE: "/api/v1/admin/marketing-sources/:sourceId";
+    readonly ADMIN_MARKETING_QR_SOURCE_REPORT: "/api/v1/admin/marketing-sources/:sourceId/report";
+    readonly ADMIN_MARKETING_QR_TENANT_REPORT: "/api/v1/admin/marketing-sources/report";
+    readonly ADMIN_MARKETING_QR_PRIVACY_STATUS: "/api/v1/admin/marketing-qr/privacy/status";
+    readonly ADMIN_MARKETING_QR_PRIVACY_ACTIVATE: "/api/v1/admin/marketing-qr/privacy/activate";
+    readonly PUBLIC_MARKETING_QR_QUALIFY: "/api/v1/public/marketing-qr/qualify";
+    readonly PUBLIC_MARKETING_QR_LANDING_LOAD: "/api/v1/public/marketing-qr/landing-load";
+    /** Root public resolver (not under /api/v1). */
+    readonly PUBLIC_MARKETING_QR_RESOLVE: "/q/:sourceId";
     readonly HEALTH: "/health";
     readonly HEALTH_PAYMENT_PROVIDERS: "/health/payment-providers";
     readonly HEALTH_PAYMENT_PROVIDERS_CHECK_BANK_TRANSFER: "/health/payment-providers/check-bank-transfer";
