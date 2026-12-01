@@ -165,4 +165,28 @@ describe('effectiveCapabilities client mirror', () => {
   it('canonical tenant.systemPii.view alone satisfies hasEffectiveCapability', () => {
     expect(hasEffectiveCapability(['tenant.systemPii.view'], 'tenant.systemPii.view')).toBe(true);
   });
+
+  it('ops:inventory:read bridges to tenant.eshop.read (e-shop hub CapMap)', () => {
+    expect(hasEffectiveCapability(['ops:inventory:read'], 'tenant.eshop.read')).toBe(true);
+    expect(hasEffectiveCapability(['ops:inventory:read'], 'tenant.eshop.manage')).toBe(false);
+  });
+
+  it('ops:inventory:manage bridges to tenant.eshop.read+manage', () => {
+    expect(hasEffectiveCapability(['ops:inventory:manage'], 'tenant.eshop.read')).toBe(true);
+    expect(hasEffectiveCapability(['ops:inventory:manage'], 'tenant.eshop.manage')).toBe(true);
+  });
+
+  it('tenant.inventory.view bridges to tenant.eshop.read', () => {
+    expect(hasEffectiveCapability(['tenant.inventory.view'], 'tenant.eshop.read')).toBe(true);
+    expect(hasEffectiveCapability(['tenant.inventory.view'], 'tenant.eshop.manage')).toBe(false);
+  });
+
+  it('tenant.inventory.manage bridges to tenant.eshop.manage (+ read)', () => {
+    expect(hasEffectiveCapability(['tenant.inventory.manage'], 'tenant.eshop.manage')).toBe(true);
+    expect(hasEffectiveCapability(['tenant.inventory.manage'], 'tenant.eshop.read')).toBe(true);
+  });
+
+  it('tenant.eshop.manage implies tenant.eshop.read', () => {
+    expect(hasEffectiveCapability(['tenant.eshop.manage'], 'tenant.eshop.read')).toBe(true);
+  });
 });

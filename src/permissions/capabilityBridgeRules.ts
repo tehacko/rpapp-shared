@@ -139,6 +139,12 @@ const BRIDGE_TARGET_BY_SOURCE = new Map<string, readonly string[]>([
     'tenant.orders.complete',
     ['tenant.orders.fulfill.read', 'tenant.orders.fulfill.update'],
   ],
+  // E-shop hub — legacy physical inventory grants authorize CapMap `tenant.eshop.*` (BE legacyAuthorizationKeys).
+  ['ops:inventory:read', ['tenant.eshop.read']],
+  ['ops:inventory:manage', ['tenant.eshop.manage', 'tenant.eshop.read']],
+  ['tenant.inventory.view', ['tenant.eshop.read']],
+  ['tenant.inventory.manage', ['tenant.eshop.manage', 'tenant.eshop.read']],
+  ['tenant.eshop.manage', ['tenant.eshop.read']],
 ]);
 
 /**

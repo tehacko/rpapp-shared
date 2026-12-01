@@ -261,6 +261,22 @@ describe('CAPABILITY_ENTITLEMENT_REQUIREMENTS shape', () => {
     );
   });
 
+  it('G-eshop-hub: tenant.eshop.read|manage require eshop only (not inventory_management)', () => {
+    expect(requiredBlocksForCapability('tenant.eshop.read')).toEqual({
+      kind: 'blocks',
+      blockKeys: ['eshop'],
+      match: 'ALL',
+    });
+    expect(requiredBlocksForCapability('tenant.eshop.manage')).toEqual({
+      kind: 'blocks',
+      blockKeys: ['eshop'],
+      match: 'ALL',
+    });
+    expect(capabilitiesRequiringBlock('eshop')).toEqual(
+      expect.arrayContaining(['tenant.eshop.read', 'tenant.eshop.manage']),
+    );
+  });
+
   it('does not denylist CONDITIONAL incident_centre_ui (must be requirable)', () => {
     expect(NEVER_REQUIRED_BLOCK_KEYS).not.toContain('incident_centre_ui');
   });

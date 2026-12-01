@@ -417,6 +417,8 @@ export const CAPABILITY_ENTITLEMENT_LIVE_IDS_SNAPSHOT: readonly string[] = [
     "tenant.donationTemplates.manage",
     "tenant.donationTemplates.view",
     "tenant.eet.privilegedDisable",
+    "tenant.eshop.manage",
+    "tenant.eshop.read",
     "tenant.financeApproveSettlement.manage",
     "tenant.financeDetailed.manage",
     "tenant.financeDetailed.view",
@@ -676,6 +678,16 @@ const AUTHORING_REQUIREMENT_SEED: readonly AuthoringRequirementSeed[] = [
   {
     authoringTokens: [
       "tenant.shippingMethods.read/manage",
+    ],
+    requiredBlockKeys: [
+      "eshop",
+    ] as const satisfies readonly EntitlementBlockKey[],
+    match: 'ALL',
+  },
+  // E-shop hub + channel inventory — CapMap eshop (not inventory_management / ops:inventory:*).
+  {
+    authoringTokens: [
+      "tenant.eshop.read/manage",
     ],
     requiredBlockKeys: [
       "eshop",
