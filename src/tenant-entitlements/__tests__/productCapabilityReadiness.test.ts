@@ -272,10 +272,12 @@ describe('G8 CAP grid collapse', () => {
     ]);
     expect(entitlementBlockKeysForProductCapability('CAP-05')).toEqual([
       'sales_point_management',
-      'sales_point_individual_settings',
-      // Parent e-shop pack is readiness-mapped; eshop_* stay excluded children.
+      // Parent e-shop pack is readiness-mapped; eshop_* + SPI stay excluded children.
       'eshop',
     ]);
+    expect(
+      PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN.sales_point_individual_settings,
+    ).toBe('CAP-05');
     expect(entitlementBlockKeysForProductCapability('CAP-01')).toEqual([
       'catalog_administration',
       'product_barcode_administration',

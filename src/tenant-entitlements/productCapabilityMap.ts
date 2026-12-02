@@ -6,8 +6,10 @@
  * - a readiness-excluded commercial child (display affinity only), or
  * - supporting packs (unattributed) — residual display bucket (none expected after attribution).
  *
- * bank_account_providers / eshop_* children stay off CAP-05/CAP-09 readiness maps so
- * HARD_OFF children cannot false-NOT_READY the parent CAP.
+ * bank_account_providers / eshop_* / sales_point_individual_settings stay off CAP-05/CAP-09
+ * readiness maps so HARD_OFF / default-off children cannot false-NOT_READY the parent CAP.
+ * SPI is Mobilní obchod editor only — Přehled basics (active, name, map) are FIXED under
+ * sales_point_management, not SPI.
  * CAP-15 Partner API has no catalog blocks and must never activate.
  *
  * NEVER import admin-app or up-backend into this module.
@@ -84,8 +86,9 @@ export const PRODUCT_CAPABILITY_BLOCK_MAP = {
   'CAP-02': ['donation', 'donation_recurring'],
   'CAP-03': ['surface_customer', 'customer_auth_pwa'],
   'CAP-04': ['surface_kiosk', 'realtime_device_transport'],
-  // eshop_* children: see PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN
-  'CAP-05': ['sales_point_management', 'sales_point_individual_settings', 'eshop'],
+  // eshop_* + sales_point_individual_settings: see PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN
+  // CAP-05 readiness = FIXED sales points + e-shop pack — not SPI (default-off Mobilní obchod editor).
+  'CAP-05': ['sales_point_management', 'eshop'],
   'CAP-06': [
     'fulfillment_queue',
     'order_pickup_infrastructure',
@@ -148,6 +151,8 @@ export const PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN = {
   eshop_notify_email: 'CAP-05',
   eshop_notify_slack: 'CAP-05',
   eshop_sms_metered: 'CAP-05',
+  /** Default-off Mobilní obchod editor — must not AND into CAP-05 Sales points readiness. */
+  sales_point_individual_settings: 'CAP-05',
   bank_account_providers: 'CAP-09',
 } as const satisfies Readonly<Partial<Record<EntitlementBlockKey, ProductCapabilityId>>>;
 

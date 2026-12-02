@@ -64,7 +64,7 @@ export const TENANT_ENTITLEMENT_BLOCK_CATALOG: readonly EntitlementBlockCatalogE
     blockClass: 'CONDITIONAL',
     parentKeys: ['sales_point_management'],
     notes:
-      'Per sales-point Mobilní obchod / mobile shop channel editor on Prodejní kanály. Default OFF — full-demo (railway-cafe / *-max) On',
+      'Per sales-point Mobilní obchod / mobile shop channel editor on Prodejní kanály only — not Přehled (active/name/map; those are FIXED sales_point_management). Default OFF — full-demo (railway-cafe / *-max) On',
   },
   {
     blockKey: 'eshop',
