@@ -66,6 +66,19 @@ export const MARKETING_QR_DESTINATION_TYPES = ['INTERNAL_ROUTE', 'EXTERNAL_URL']
 
 export type MarketingQrDestinationType = (typeof MARKETING_QR_DESTINATION_TYPES)[number];
 
+/** System vs manual Marketing QR source kinds (printable SSOT). */
+export const MARKETING_QR_SOURCE_KINDS = [
+  'SYSTEM_SALES_POINT',
+  'SYSTEM_PRODUCT',
+  'MANUAL_CAMPAIGN',
+] as const;
+
+export type MarketingQrSourceKind = (typeof MARKETING_QR_SOURCE_KINDS)[number];
+
+export function isMarketingQrSourceKind(value: string): value is MarketingQrSourceKind {
+  return (MARKETING_QR_SOURCE_KINDS as readonly string[]).includes(value);
+}
+
 export const MARKETING_QR_HTTP_RESULTS = [
   'REDIRECTED',
   'UNKNOWN',

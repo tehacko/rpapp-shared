@@ -9,6 +9,7 @@ import type {
   MarketingQrProofState,
   MarketingQrPurgeState,
   MarketingQrReportState,
+  MarketingQrSourceKind,
 } from './enums.js';
 
 /** Per-currency minor-unit total (integer string; never JS float). */
@@ -22,6 +23,7 @@ export interface MarketingQrSourceDTO {
   readonly tenantId: number;
   readonly tenantCode: string;
   readonly sourceId: string;
+  readonly kind: MarketingQrSourceKind;
   readonly placementLabel: string;
   readonly actionLabel: string | null;
   readonly eventId: string | null;
@@ -30,6 +32,8 @@ export interface MarketingQrSourceDTO {
   readonly salesPointLabel: string | null;
   readonly productId: number | null;
   readonly productLabel: string | null;
+  readonly variantId: number | null;
+  readonly variantLabel: string | null;
   readonly dateLabel: string | null;
   readonly destinationType: MarketingQrDestinationType;
   readonly destinationRef: string;
@@ -38,16 +42,19 @@ export interface MarketingQrSourceDTO {
   readonly deactivatedAtUtc: string | null;
 }
 
-/** Admin create-source body (sourceId is server-generated). */
+/** Admin create-source body (sourceId is server-generated). MANUAL_CAMPAIGN only. */
 export interface CreateMarketingQrSourceDTO {
   readonly placementLabel: string;
   readonly actionLabel?: string | null;
   readonly eventId?: string | null;
   readonly salesPointId?: number | null;
   readonly productId?: number | null;
+  readonly variantId?: number | null;
   readonly dateLabel?: string | null;
   readonly destinationType: MarketingQrDestinationType;
   readonly destinationRef: string;
+  /** Ignored/rejected if SYSTEM_* — Admin create is MANUAL only. */
+  readonly kind?: MarketingQrSourceKind;
 }
 
 /** Admin PATCH destination (closes tip + inserts next history row). */

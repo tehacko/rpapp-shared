@@ -54,6 +54,7 @@ describe('marketingQrContracts', () => {
     expect(typeof isCanonicalMarketingQrSourceId).toBe('function');
     expect(typeof encodeMarketingQrSourceIdFromBytes).toBe('function');
     expect(isMarketingQrApiErrorCode('WINDOW_DAYS_INVALID')).toBe(true);
+    expect(isMarketingQrApiErrorCode('SELECTION_CONTAINS_BLOCKED')).toBe(true);
 
     // Type-only anchors — compile if DTO names exist in barrel.
     const _proof: MarketingQrProofState = 'NO_PROOF';

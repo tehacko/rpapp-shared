@@ -16,11 +16,13 @@ export {
   MARKETING_QR_PROOF_STATES,
   MARKETING_QR_PURGE_STATES,
   MARKETING_QR_REPORT_STATES,
+  MARKETING_QR_SOURCE_KINDS,
   isMarketingQrAttributionResult,
   isMarketingQrObservationClass,
   isMarketingQrPrismaReportState,
   isMarketingQrProofState,
   isMarketingQrReportState,
+  isMarketingQrSourceKind,
   type MarketingQrAttributionResult,
   type MarketingQrCoverageState,
   type MarketingQrDestinationType,
@@ -32,6 +34,7 @@ export {
   type MarketingQrProofState,
   type MarketingQrPurgeState,
   type MarketingQrReportState,
+  type MarketingQrSourceKind,
 } from './enums.js';
 
 export { toWireAttributionResult, toWireReportState } from './toWireReportState.js';
