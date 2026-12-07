@@ -2,7 +2,9 @@
  * Incremental shared build for local dev / E2E — never runs `rimraf dist`.
  * Avoids wiping dist while Vite is serving (root cause of blank Playwright pages).
  *
- * Always compiles with `npx tsc` (no-rimraf; do not only-build-when-missing).
+ * Always compiles with local `typescript/lib/tsc.js` via `process.execPath`
+ * (falls back to `npx tsc` only when local typescript is missing). Avoids a
+ * broken `npx` shim on some Node installs that fails before tsc runs.
  * Then overlays `package.json` + `dist` (+ `src/tokens` when listed in `files`)
  * into each consumer's `node_modules/pi-kiosk-shared/` — local monorepo overlay
  * so Node/tsx/tsc see Node-safe barrel without waiting on npm publish.
@@ -30,7 +32,7 @@
  * dest only (never wipe dest before new bytes). Mid-failure restores dest from
  * tmp when possible. After each overlay, assert dist/index.js exists.
  */
-import { execSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -481,10 +483,26 @@ function assertBarcodeScannerExports(distRoot, label) {
 }
 
 /**
+ * Prefer in-package typescript so ensureDist does not depend on a working `npx`.
+ * Use execFileSync (argv array) so Windows paths with spaces in `process.execPath` work.
+ */
+function compileSharedDist() {
+  const localTscJs = path.join(sharedRoot, 'node_modules', 'typescript', 'lib', 'tsc.js');
+  if (fs.existsSync(localTscJs)) {
+    execFileSync(process.execPath, [localTscJs], {
+      cwd: sharedRoot,
+      stdio: 'inherit',
+    });
+    return;
+  }
+  execSync('npx tsc', { cwd: sharedRoot, stdio: 'inherit' });
+}
+
+/**
  * @returns {number} process exit code
  */
 function runEnsureDist() {
-  execSync('npx tsc', { cwd: sharedRoot, stdio: 'inherit' });
+  compileSharedDist();
 
   const packageJsonSrc = path.join(sharedRoot, 'package.json');
   const distSrc = path.join(sharedRoot, 'dist');
