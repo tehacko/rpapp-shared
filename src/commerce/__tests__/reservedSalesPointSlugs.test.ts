@@ -1,9 +1,17 @@
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, expect, it } from '@jest/globals';
 import {
   isReservedSalesPointSlug,
   RESERVED_SALES_POINT_SLUGS,
   resolveReservedSalesPointCollisionPath,
 } from '../reservedSalesPointSlugs.js';
+
+/** Built artifact consumers resolve via Vite alias / ensureDist overlay. */
+const DIST_RESERVED_SLUGS_JS = resolve(
+  process.cwd(),
+  'dist/commerce/reservedSalesPointSlugs.js',
+);
 
 /**
  * First path segments under `/:tenantCode/...` that shell / browseVisitStack treat as non-SP hubs.
@@ -26,6 +34,7 @@ const CUSTOMER_PWA_RESERVED_FIRST_SEGMENTS = [
   'onboarding',
   'orders',
   'pickup',
+  'policies',
   'post-kiosk',
   'post-kiosk-failure',
   'q',
@@ -52,6 +61,7 @@ const HUB_COLLISION_SEGMENTS = [
   'shop',
   'eshop',
   'eshops',
+  'policies',
 ] as const;
 
 describe('reservedSalesPointSlugs', () => {
@@ -106,5 +116,13 @@ describe('reservedSalesPointSlugs', () => {
     expect(resolveReservedSalesPointCollisionPath('railway-cafe', 'eshop')).toBe(
       '/railway-cafe/eshop',
     );
+  });
+
+  it('built dist reservedSalesPointSlugs.js includes policies (runtime SSOT for consumers)', () => {
+    // G-dist — Vite/ensureDist consumers read shared/dist, not only src.
+    expect(existsSync(DIST_RESERVED_SLUGS_JS)).toBe(true);
+    const distJs = readFileSync(DIST_RESERVED_SLUGS_JS, 'utf8');
+    expect(distJs).toMatch(/['"]policies['"]/);
+    expect(isReservedSalesPointSlug('policies')).toBe(true);
   });
 });

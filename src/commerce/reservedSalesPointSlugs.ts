@@ -20,6 +20,7 @@ export const RESERVED_SALES_POINT_SLUGS = [
   'onboarding',
   'orders',
   'pickup',
+  'policies',
   'post-kiosk',
   'post-kiosk-failure',
   'q',
