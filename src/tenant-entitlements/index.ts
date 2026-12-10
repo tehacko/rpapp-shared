@@ -68,11 +68,22 @@ export {
 export {
   TENANT_ALLOWED_PURPOSES,
   TENANT_SURFACE_SCOPE_IDS,
+  TENANT_SALES_METHOD_IDS,
+  TENANT_SALES_METHOD_SET_IDS,
   isTenantAllowedPurposes,
   isTenantSurfaceScope,
+  isTenantSalesMethod,
+  isTenantSalesMethodSet,
+  salesMethodAllowsPhysical,
+  salesMethodAllowsEshop,
 } from './tenantScopeTypes.js';
 
-export type { TenantAllowedPurposes, TenantSurfaceScope } from './tenantScopeTypes.js';
+export type {
+  TenantAllowedPurposes,
+  TenantSurfaceScope,
+  TenantSalesMethod,
+  TenantSalesMethodSet,
+} from './tenantScopeTypes.js';
 
 export {
   isBankAccountAllowedPurposesCompatible,

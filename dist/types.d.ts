@@ -155,6 +155,8 @@ export type ProductSalesChannel = 'PHYSICAL' | 'ESHOP' | 'BOTH';
 export type OrderCommerceChannel = 'SALES_POINT' | 'ESHOP';
 /** Stable publish-gate codes for Obchody directory eligibility (Wave 6 + Wave 5 org/live). */
 export type CustomerDirectoryPublishGateCode = 'STRUCTURAL' | 'STOCK' | 'PAY_READY' | 'PRODUCT' | 'SALES_POINT' | 'BANK_METHOD' | 'METHOD_READINESS' | 'ORG_APPROVAL' | 'TENANT_LIVE' | 'STORE_POLICIES'
+/** Tenant.salesMethod still UNSET — blocks go-live until PHYSICAL|ESHOP|BOTH. */
+ | 'SALES_METHOD'
 /** E-shop pay-ready fail-closed (settlement BA + PRODUCT_ONLY|BOTH + bankTransfer/gateway). */
  | 'ESHOP_PAY_NOT_READY';
 /** REQUIRED per-SP Obchody eligibility on admin list/detail responses. */

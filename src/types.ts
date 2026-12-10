@@ -192,6 +192,8 @@ export type CustomerDirectoryPublishGateCode =
   | 'ORG_APPROVAL'
   | 'TENANT_LIVE'
   | 'STORE_POLICIES'
+  /** Tenant.salesMethod still UNSET — blocks go-live until PHYSICAL|ESHOP|BOTH. */
+  | 'SALES_METHOD'
   /** E-shop pay-ready fail-closed (settlement BA + PRODUCT_ONLY|BOTH + bankTransfer/gateway). */
   | 'ESHOP_PAY_NOT_READY';
 
