@@ -76,6 +76,8 @@ export {
   isTenantSalesMethodSet,
   salesMethodAllowsPhysical,
   salesMethodAllowsEshop,
+  channelNavPresenceFromSalesMethod,
+  salesMethodKeepsAtLeastOneChannelNav,
 } from './tenantScopeTypes.js';
 
 export type {

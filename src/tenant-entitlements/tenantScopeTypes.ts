@@ -63,3 +63,32 @@ export function salesMethodAllowsEshop(
   const method = salesMethod ?? 'UNSET';
   return method === 'ESHOP' || method === 'BOTH';
 }
+
+/**
+ * Sidebar channel presence from partner salesMethod SSOT.
+ * UNSET (create-default / not chosen yet) → neither limb.
+ * After first set (PHYSICAL|ESHOP|BOTH) → at least one limb is always on.
+ */
+export function channelNavPresenceFromSalesMethod(
+  salesMethod: TenantSalesMethod | null | undefined
+): { readonly physical: boolean; readonly eshop: boolean } {
+  return {
+    physical: salesMethodAllowsPhysical(salesMethod),
+    eshop: salesMethodAllowsEshop(salesMethod),
+  };
+}
+
+/**
+ * Invariant: only UNSET may hide both channel nav limbs.
+ * Set methods always keep ≥1 limb (PHYSICAL|ESHOP|BOTH by construction).
+ */
+export function salesMethodKeepsAtLeastOneChannelNav(
+  salesMethod: TenantSalesMethod | null | undefined
+): boolean {
+  const method = salesMethod ?? 'UNSET';
+  if (method === 'UNSET') {
+    return true;
+  }
+  const presence = channelNavPresenceFromSalesMethod(method);
+  return presence.physical || presence.eshop;
+}
