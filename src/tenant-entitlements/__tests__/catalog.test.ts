@@ -8,20 +8,20 @@ import {
 } from '../catalog.js';
 
 describe('tenant entitlement catalog', () => {
-  it('contains exactly 64 blocks', () => {
-    expect(TENANT_ENTITLEMENT_BLOCK_COUNT).toBe(64);
-    expect(TENANT_ENTITLEMENT_BLOCK_CATALOG).toHaveLength(64);
-    expect(ENTITLEMENT_BLOCK_KEYS).toHaveLength(64);
+  it('contains exactly 65 blocks', () => {
+    expect(TENANT_ENTITLEMENT_BLOCK_COUNT).toBe(65);
+    expect(TENANT_ENTITLEMENT_BLOCK_CATALOG).toHaveLength(65);
+    expect(ENTITLEMENT_BLOCK_KEYS).toHaveLength(65);
   });
 
-  it('uses catalog version 16 after shipping_light fold into eshop pack', () => {
-    expect(TENANT_ENTITLEMENT_CATALOG_VERSION).toBe(16);
+  it('uses catalog version 17 with marketing_qr_console GROWTH console', () => {
+    expect(TENANT_ENTITLEMENT_CATALOG_VERSION).toBe(17);
   });
 
   it('has unique blockKeys matching ENTITLEMENT_BLOCK_KEYS order', () => {
     const keysFromCatalog = TENANT_ENTITLEMENT_BLOCK_CATALOG.map((entry) => entry.blockKey);
     expect(keysFromCatalog).toEqual([...ENTITLEMENT_BLOCK_KEYS]);
-    expect(new Set(keysFromCatalog).size).toBe(64);
+    expect(new Set(keysFromCatalog).size).toBe(65);
   });
 
   it('includes tenant_brand_kit as CONDITIONAL default-off under tenant_ops_settings', () => {
@@ -29,6 +29,14 @@ describe('tenant entitlement catalog', () => {
     expect(brandKit.blockClass).toBe('CONDITIONAL');
     expect(brandKit.parentKeys).toEqual(['tenant_ops_settings']);
     expect(brandKit.capabilityHint).toBe('account.self.manage');
+  });
+
+  it('includes marketing_qr_console as CONDITIONAL under analytics (Mission W4)', () => {
+    const mq = getEntitlementBlockCatalogEntry('marketing_qr_console');
+    expect(mq.blockClass).toBe('CONDITIONAL');
+    expect(mq.parentKeys).toEqual(['analytics']);
+    expect(mq.adminNavSectionId).toBe('marketing-qr');
+    expect(mq.capabilityHint).toBe('marketing:qr:sources:read');
   });
 
   it('includes product_barcode_administration as CONDITIONAL purpose-locked under product_vending', () => {

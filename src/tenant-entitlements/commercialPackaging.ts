@@ -1,7 +1,7 @@
 /**
- * Package A/C/D/E — commercial packaging map for current catalog (64 keys / v16).
+ * Package A/C/D/E — commercial packaging map for current catalog (65 keys / v17).
  * Package C: analytics umbrella NON_COMMERCIAL; analytics_basic FREE; overview PRO;
- * explore GROWTH+DO_NOT_SELL. Package D: inventory/audit/team ops splits ALIGNED.
+ * explore GROWTH+DO_NOT_SELL; marketing_qr_console GROWTH OPEN. Package D: inventory/audit/team ops splits ALIGNED.
  * Package E: donation_recurring PRO+VALIDATE; tenant_ops_automation / restock_alerts PRO OPEN.
  * SoT v16: donation + tenant_ops_settings FREE; scheduled_pickup PRO; payment_multi_currency
  * GROWTH; bank_account_administration FREE + bank_account_providers GROWTH (multi-rail/terminal);
@@ -306,6 +306,12 @@ export const COMMERCIAL_PACKAGING = {
     'ALIGNED',
     'DO_NOT_SELL',
     'pokročilá/expert analytika; není startovní jádro',
+  ),
+  marketing_qr_console: rule(
+    ['GROWTH'],
+    'ALIGNED',
+    'OPEN',
+    'GROWTH Marketing QR console — Create / Registry / Results; /q + Ensure remain unentitled',
   ),
   tax_management: rule(
     ['NON_COMMERCIAL'],

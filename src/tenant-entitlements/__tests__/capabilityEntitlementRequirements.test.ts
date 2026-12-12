@@ -526,7 +526,7 @@ describe('many-to-many (no bijection claim)', () => {
     );
   });
 
-  it('AG9a: marketing:qr:* Cap→block maps to analytics_overview (ALL; not unmapped)', () => {
+  it('Mission W4: marketing:qr:* Cap→block maps to marketing_qr_console (ALL; not analytics_overview)', () => {
     const marketingQrCaps = [
       'marketing:qr:sources:read',
       'marketing:qr:sources:manage',
@@ -535,14 +535,17 @@ describe('many-to-many (no bijection claim)', () => {
     ] as const;
     const expected = {
       kind: 'blocks' as const,
-      blockKeys: ['analytics_overview'],
+      blockKeys: ['marketing_qr_console'],
       match: 'ALL' as const,
     };
     for (const cap of marketingQrCaps) {
       expect(requiredBlocksForCapability(cap)).toEqual(expected);
       expect(requiredBlocksForCapability(cap).kind).not.toBe('unmapped');
     }
-    expect(capabilitiesRequiringBlock('analytics_overview')).toEqual(
+    expect(capabilitiesRequiringBlock('marketing_qr_console')).toEqual(
+      expect.arrayContaining([...marketingQrCaps]),
+    );
+    expect(capabilitiesRequiringBlock('analytics_overview')).not.toEqual(
       expect.arrayContaining([...marketingQrCaps]),
     );
   });

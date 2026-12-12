@@ -940,7 +940,7 @@ const AUTHORING_REQUIREMENT_SEED: readonly AuthoringRequirementSeed[] = [
     ] as const satisfies readonly EntitlementBlockKey[],
     match: 'ALL',
   },
-  // Marketing QR (AG9a Cap→block) — reuse analytics_overview; no new EntitlementBlockKey
+  // Marketing QR console (Mission W4) — GROWTH marketing_qr_console; Mission Control stays analytics_overview PRO
   {
     authoringTokens: [
       "marketing:qr:sources:read",
@@ -949,7 +949,7 @@ const AUTHORING_REQUIREMENT_SEED: readonly AuthoringRequirementSeed[] = [
       "marketing:qr:privacy:manage",
     ],
     requiredBlockKeys: [
-      "analytics_overview",
+      "marketing_qr_console",
     ] as const satisfies readonly EntitlementBlockKey[],
     match: 'ALL',
   },

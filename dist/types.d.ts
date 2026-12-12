@@ -200,6 +200,11 @@ export interface SalesPoint {
     hasImage?: boolean;
     /** REQUIRED Obchody eligibility on admin SP list/detail responses. */
     directoryEligibility: CustomerDirectorySalesPointEligibility;
+    /**
+     * Active SYSTEM_SALES_POINT Marketing QR opaque sourceId when present.
+     * Null/omit when no active system source — Admin falls back to store landing.
+     */
+    systemMarketingQrSourceId?: string | null;
     /** Optional signed/auth stream hint — not a Prisma column. */
     imageUrl?: string | null;
     thumbnailUrl?: string | null;

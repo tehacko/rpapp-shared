@@ -293,6 +293,13 @@ describe('G8 CAP grid collapse', () => {
       'donation',
       'donation_recurring',
     ]);
+    expect(entitlementBlockKeysForProductCapability('CAP-07')).toEqual([
+      'analytics',
+      'analytics_basic',
+      'analytics_overview',
+      'analytics_explore',
+      'marketing_qr_console',
+    ]);
     expect(entitlementBlockKeysForProductCapability('CAP-08')).toEqual([
       'payment_rails_strategy',
       'payment_multi_currency',
@@ -331,7 +338,7 @@ describe('G8 CAP grid collapse', () => {
         mode: 'test',
       }),
     ).toBe(false);
-    expect(ENTITLEMENT_BLOCK_KEYS).toHaveLength(64);
+    expect(ENTITLEMENT_BLOCK_KEYS).toHaveLength(65);
   });
 
   it.each([

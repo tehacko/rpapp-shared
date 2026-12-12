@@ -146,6 +146,16 @@ export interface MarketingQrContactQualificationDTO {
  */
 export type MarketingQrWindowInput = number | string;
 
+/**
+ * Server groupBy breakdown row (Wave 2 Results).
+ * Nested `metrics.breakdowns` is always null (no recursive nesting).
+ */
+export interface MarketingQrReportBreakdownRowDTO {
+  readonly groupKey: string;
+  readonly groupLabel: string;
+  readonly metrics: MarketingQrReportMetricsDTO;
+}
+
 /** Shared report metric fields for source + tenant summaries (G12–G14). */
 export interface MarketingQrReportMetricsDTO {
   readonly tenantId: number;
@@ -178,6 +188,11 @@ export interface MarketingQrReportMetricsDTO {
   readonly blockedReasonCode: string | null;
   readonly placementLabel?: string;
   readonly actionLabel?: string;
+  /**
+   * null when groupBy omitted; non-null array (possibly empty) when groupBy set.
+   * Nested breakdown metrics always carry breakdowns: null.
+   */
+  readonly breakdowns: readonly MarketingQrReportBreakdownRowDTO[] | null;
 }
 
 export type MarketingQrSourceSummaryDTO = MarketingQrReportMetricsDTO;

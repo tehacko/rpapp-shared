@@ -59,6 +59,7 @@ export {
   type MarketingQrLandingAction,
   type MarketingQrPrivacyPolicyStateDTO,
   type MarketingQrQualificationStatus,
+  type MarketingQrReportBreakdownRowDTO,
   type MarketingQrReportMetricsDTO,
   type MarketingQrSourceDTO,
   type MarketingQrSourceSummaryDTO,

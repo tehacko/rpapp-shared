@@ -12,10 +12,10 @@ import {
 } from '../index.js';
 
 describe('commercialPackaging (Package A)', () => {
-  it('maps every current entitlement block key exactly once (A-AC-01 / SoT v16/64)', () => {
-    expect(ENTITLEMENT_BLOCK_KEYS).toHaveLength(64);
-    expect(TENANT_ENTITLEMENT_BLOCK_COUNT).toBe(64);
-    expect(Object.keys(COMMERCIAL_PACKAGING)).toHaveLength(64);
+  it('maps every current entitlement block key exactly once (A-AC-01 / SoT v17/65)', () => {
+    expect(ENTITLEMENT_BLOCK_KEYS).toHaveLength(65);
+    expect(TENANT_ENTITLEMENT_BLOCK_COUNT).toBe(65);
+    expect(Object.keys(COMMERCIAL_PACKAGING)).toHaveLength(65);
     for (const key of ENTITLEMENT_BLOCK_KEYS) {
       expect(COMMERCIAL_PACKAGING[key]).toBeDefined();
       expect(COMMERCIAL_PACKAGING[key].commercialPlacements.length).toBeGreaterThan(0);
@@ -24,8 +24,33 @@ describe('commercialPackaging (Package A)', () => {
     }
   });
 
-  it('keeps catalog version 16 (shipping_light folded into eshop pack)', () => {
-    expect(TENANT_ENTITLEMENT_CATALOG_VERSION).toBe(16);
+  it('keeps catalog version 17 (marketing_qr_console GROWTH console)', () => {
+    expect(TENANT_ENTITLEMENT_CATALOG_VERSION).toBe(17);
+  });
+
+  it('Mission W4: marketing_qr_console is GROWTH OPEN; analytics_overview stays PRO', () => {
+    expect(COMMERCIAL_PACKAGING.marketing_qr_console).toMatchObject({
+      commercialPlacements: ['GROWTH'],
+      alignmentStatus: 'ALIGNED',
+      sellabilityStatus: 'OPEN',
+    });
+    expect(COMMERCIAL_PACKAGING.analytics_overview).toMatchObject({
+      commercialPlacements: ['PRO'],
+      alignmentStatus: 'ALIGNED',
+      sellabilityStatus: 'OPEN',
+    });
+    expect(evaluateCommercialPackageDecision('FREE', COMMERCIAL_PACKAGING.marketing_qr_console)).toBe(
+      'DENY',
+    );
+    expect(evaluateCommercialPackageDecision('PRO', COMMERCIAL_PACKAGING.marketing_qr_console)).toBe(
+      'DENY',
+    );
+    expect(
+      evaluateCommercialPackageDecision('GROWTH', COMMERCIAL_PACKAGING.marketing_qr_console),
+    ).toBe('ALLOW');
+    expect(evaluateCommercialPackageDecision('PRO', COMMERCIAL_PACKAGING.analytics_overview)).toBe(
+      'ALLOW',
+    );
   });
 
   it('has zero REFACTOR_REQUIRED keys (SoT v16)', () => {

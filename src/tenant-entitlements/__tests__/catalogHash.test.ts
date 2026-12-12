@@ -1,5 +1,5 @@
 /**
- * Shared SSOT catalog drift guard (SoT catalogHash.test.ts 64/v16).
+ * Shared SSOT catalog drift guard (SoT catalogHash.test.ts 65/v17).
  *
  * Pin version + count + SHA-256 of `${catalogVersion}:${blockKeys.join(',')}`.
  * Do not list block keys here — keys come from catalog.ts. When you intentionally
@@ -16,10 +16,10 @@ import {
   getEntitlementBlockCatalogEntry,
 } from '../catalog.js';
 
-const EXPECTED_CATALOG_VERSION = 16;
-const EXPECTED_BLOCK_COUNT = 64;
+const EXPECTED_CATALOG_VERSION = 17;
+const EXPECTED_BLOCK_COUNT = 65;
 const EXPECTED_CATALOG_CONTENT_HASH =
-  'e81a2914e64d46d8cbdacc6357318a70b7a02750c19e32e8b36cbc356290040f';
+  '6800dddb3781626f34a86fba5ba59837bc7ae18d1c6cebdad9bd7ad94d3bcf21';
 
 function computeSharedCatalogContentHash(
   catalogVersion: number,
@@ -31,18 +31,18 @@ function computeSharedCatalogContentHash(
 }
 
 describe('tenant entitlement catalog hash (shared SSOT)', () => {
-  it('pins catalog version 16', () => {
+  it('pins catalog version 17', () => {
     expect(TENANT_ENTITLEMENT_CATALOG_VERSION).toBe(EXPECTED_CATALOG_VERSION);
   });
 
-  it('contains exactly 64 block keys (count + unique + catalog rows)', () => {
+  it('contains exactly 65 block keys (count + unique + catalog rows)', () => {
     expect(TENANT_ENTITLEMENT_BLOCK_COUNT).toBe(EXPECTED_BLOCK_COUNT);
     expect(ENTITLEMENT_BLOCK_KEYS).toHaveLength(EXPECTED_BLOCK_COUNT);
     expect(TENANT_ENTITLEMENT_BLOCK_CATALOG).toHaveLength(EXPECTED_BLOCK_COUNT);
     expect(new Set(ENTITLEMENT_BLOCK_KEYS).size).toBe(EXPECTED_BLOCK_COUNT);
   });
 
-  it('computes a stable content hash for catalog version 16 (fails on key/order drift)', () => {
+  it('computes a stable content hash for catalog version 17 (fails on key/order drift)', () => {
     const hash = computeSharedCatalogContentHash(
       TENANT_ENTITLEMENT_CATALOG_VERSION,
       ENTITLEMENT_BLOCK_KEYS,

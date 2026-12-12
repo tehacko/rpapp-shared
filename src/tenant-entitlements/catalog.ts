@@ -1,5 +1,5 @@
 /**
- * Authoritative tenant entitlement block catalog — 64 blocks / catalogVersion 16 (§6.3).
+ * Authoritative tenant entitlement block catalog — 65 blocks / catalogVersion 17 (§6.3).
  * Code catalogVersion must stay in sync with DB seed (ENT-PR-01).
  */
 import type {
@@ -406,6 +406,15 @@ export const TENANT_ENTITLEMENT_BLOCK_CATALOG: readonly EntitlementBlockCatalogE
     capabilityHint: 'analytics:detailed:read',
     notes:
       'GROWTH / advanced explore — expert/detailed/PII/benchmark/cohorts/baskets/event-governance',
+  },
+  {
+    blockKey: 'marketing_qr_console',
+    blockClass: 'CONDITIONAL',
+    parentKeys: ['analytics'],
+    adminNavSectionId: 'marketing-qr',
+    capabilityHint: 'marketing:qr:sources:read',
+    notes:
+      'GROWTH Marketing QR console — Create / Registry / Results; Cap→block for marketing:qr:*; public /q + EnsureSystem stay unentitled',
   },
   {
     blockKey: 'tax_management',
