@@ -3,8 +3,8 @@
  * Package C: analytics umbrella NON_COMMERCIAL; analytics_basic FREE; overview PRO;
  * explore GROWTH+DO_NOT_SELL; marketing_qr_console GROWTH OPEN. Package D: inventory/audit/team ops splits ALIGNED.
  * Package E: donation_recurring PRO+VALIDATE; tenant_ops_automation / restock_alerts PRO OPEN.
- * SoT v16: donation + tenant_ops_settings FREE; scheduled_pickup PRO; payment_multi_currency
- * GROWTH; bank_account_administration FREE + bank_account_providers GROWTH (multi-rail/terminal);
+ * SoT v16/v17: donation + tenant_ops_settings FREE; scheduled_pickup PRO; payment_multi_currency
+ * FREE OPEN (yellow fixed — never plan-ladder DENY); bank_account_administration FREE + bank_account_providers GROWTH (multi-rail/terminal);
  * payment_rails_strategy owns provider attachments; receipt_delivery
  * NON_COMMERCIAL + receipt_provider_overrides GROWTH DO_NOT_SELL.
  * E-shop: eshop FREE OPEN (shipping / Dodací politika is part of the pack); conversion + notify
@@ -234,10 +234,10 @@ export const COMMERCIAL_PACKAGING = {
     'FREE / invariant integrity hotovosti',
   ),
   payment_multi_currency: rule(
-    ['GROWTH'],
+    ['FREE'],
     'ALIGNED',
     'OPEN',
-    'SoT §23 — multi-currency GROWTH+',
+    'yellow fixed — FREE+; never plan-ladder DENY',
   ),
   payment_reconciliation: rule(['FREE'], 'ALIGNED', 'OPEN', 'základní platební integrita FREE'),
   payments_hub_ui: rule(['PRO'], 'ALIGNED', 'OPEN', 'rozhraní finančního provozu'),

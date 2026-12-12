@@ -70,6 +70,7 @@ export type MarketingQrDestinationType = (typeof MARKETING_QR_DESTINATION_TYPES)
 export const MARKETING_QR_SOURCE_KINDS = [
   'SYSTEM_SALES_POINT',
   'SYSTEM_PRODUCT',
+  'SYSTEM_ESHOP',
   'MANUAL_CAMPAIGN',
 ] as const;
 

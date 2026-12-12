@@ -158,7 +158,11 @@ export type CustomerDirectoryPublishGateCode = 'STRUCTURAL' | 'STOCK' | 'PAY_REA
 /** Tenant.salesMethod still UNSET — blocks go-live until PHYSICAL|ESHOP|BOTH. */
  | 'SALES_METHOD'
 /** E-shop pay-ready fail-closed (settlement BA + PRODUCT_ONLY|BOTH + bankTransfer/gateway). */
- | 'ESHOP_PAY_NOT_READY';
+ | 'ESHOP_PAY_NOT_READY'
+/** Hub unpublished — stay-live / customer listable; not a first-go-live blocker. */
+ | 'ESHOP_NOT_PUBLISHED'
+/** Zero Obchody-listable PRODUCTS SPs while physical limb required for stay-live. */
+ | 'PHYSICAL_PRESENCE_MISSING';
 /** REQUIRED per-SP Obchody eligibility on admin list/detail responses. */
 export interface CustomerDirectorySalesPointEligibility {
     readonly salesPointId: number;

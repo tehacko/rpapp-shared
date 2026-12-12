@@ -185,9 +185,9 @@ describe('commercialPackaging (Package A)', () => {
     expect(evaluateCommercialPackageDecision('GROWTH', incident)).toBe('ALLOW');
 
     const multiCurrency = COMMERCIAL_PACKAGING.payment_multi_currency;
-    expect(multiCurrency.commercialPlacements).toEqual(['GROWTH']);
-    expect(evaluateCommercialPackageDecision('FREE', multiCurrency)).toBe('DENY');
-    expect(evaluateCommercialPackageDecision('PRO', multiCurrency)).toBe('DENY');
+    expect(multiCurrency.commercialPlacements).toEqual(['FREE']);
+    expect(evaluateCommercialPackageDecision('FREE', multiCurrency)).toBe('ALLOW');
+    expect(evaluateCommercialPackageDecision('PRO', multiCurrency)).toBe('ALLOW');
     expect(evaluateCommercialPackageDecision('GROWTH', multiCurrency)).toBe('ALLOW');
   });
 
