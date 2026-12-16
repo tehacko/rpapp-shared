@@ -182,6 +182,8 @@ export interface SalesPoint {
     description?: string;
     /** Optional per-locale description overrides; null when none stored. */
     descriptionLocales?: LocalizedTextMap | null;
+    /** Optional short card subtitle; null when unset. Max 35 via API. */
+    subtitle?: string | null;
     /** WGS84 latitude; null when unset. */
     lat?: number | null;
     /** WGS84 longitude; null when unset. */
