@@ -154,13 +154,23 @@ export const PRODUCT_CAPABILITY_BLOCK_KEYS = PRODUCT_CAPABILITY_BLOCK_MAP;
  */
 export const PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN = {
   eshop_conversion: 'CAP-05',
-  eshop_notify_email: 'CAP-05',
-  eshop_notify_slack: 'CAP-05',
-  eshop_sms_metered: 'CAP-05',
+  /** Notify keys stay off readiness maps and dual-attribute CAP-05 or CAP-06. */
+  notify_email: ['CAP-05', 'CAP-06'],
+  notify_team_chat: ['CAP-05', 'CAP-06'],
+  notify_sms: ['CAP-05', 'CAP-06'],
+  notify_in_app: ['CAP-05', 'CAP-06'],
+  notify_desk_chime: ['CAP-05', 'CAP-06'],
+  notify_web_push: ['CAP-05', 'CAP-06'],
+  notify_messaging_app: ['CAP-05', 'CAP-06'],
+  notify_outbound_webhook: ['CAP-05', 'CAP-06'],
+  /** Statistiky child — turning it Off must not NOT_READY CAP-05 e-shop. */
+  eshop_stats: 'CAP-05',
   /** Default-off Mobilní obchod editor — must not AND into CAP-05 Sales points readiness. */
   sales_point_individual_settings: 'CAP-05',
   bank_account_providers: 'CAP-09',
-} as const satisfies Readonly<Partial<Record<EntitlementBlockKey, ProductCapabilityId>>>;
+} as const satisfies Readonly<
+  Partial<Record<EntitlementBlockKey, ProductCapabilityId | readonly ProductCapabilityId[]>>
+>;
 
 export type ProductCapabilityDisplayAttribution =
   | { readonly kind: 'mapped'; readonly capabilityId: ProductCapabilityId }
@@ -188,10 +198,13 @@ for (const [blockKey, parentId] of Object.entries(PRODUCT_CAPABILITY_READINESS_E
       `PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN lists unknown blockKey ${JSON.stringify(blockKey)}`,
     );
   }
-  if (!isProductCapabilityId(parentId)) {
-    throw new Error(
-      `PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN ${blockKey} parent ${JSON.stringify(parentId)} is not a product capability`,
-    );
+  const parentIds = Array.isArray(parentId) ? parentId : [parentId];
+  for (const id of parentIds) {
+    if (!isProductCapabilityId(id)) {
+      throw new Error(
+        `PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN ${blockKey} parent ${JSON.stringify(id)} is not a product capability`,
+      );
+    }
   }
 }
 
@@ -249,9 +262,32 @@ export function readinessExcludedParentCapabilityIdForEntitlementBlock(
   ) {
     return undefined;
   }
-  return PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN[
-    blockKey as keyof typeof PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN
-  ];
+  const parent: ProductCapabilityId | readonly ProductCapabilityId[] =
+    PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN[
+      blockKey as keyof typeof PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN
+    ];
+  if (typeof parent !== 'string') {
+    return parent[0];
+  }
+  return parent;
+}
+
+export function readinessExcludedParentCapabilityIdsForEntitlementBlock(
+  blockKey: EntitlementBlockKey,
+): readonly ProductCapabilityId[] {
+  if (
+    !Object.prototype.hasOwnProperty.call(
+      PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN,
+      blockKey,
+    )
+  ) {
+    return [];
+  }
+  const parent: ProductCapabilityId | readonly ProductCapabilityId[] =
+    PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN[
+      blockKey as keyof typeof PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN
+    ];
+  return typeof parent !== 'string' ? parent : [parent];
 }
 
 /**

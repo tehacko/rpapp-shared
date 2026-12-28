@@ -1,6 +1,6 @@
 /**
  * Tenant entitlement policy — shared axis types and strategy shapes (ENT-PR-00).
- * Authoritative block list lives in catalog.ts (§6.3, 65 blocks / catalogVersion 17).
+ * Authoritative block list lives in catalog.ts (§6.3, 71 blocks / catalogVersion 19).
  */
 
 export const ENTITLEMENT_RUNTIME_MODES = ['ALWAYS_ON', 'ENABLED', 'DISABLED'] as const;
@@ -97,10 +97,17 @@ export const ENTITLEMENT_BLOCK_KEYS = [
   'eshop',
   /** Prompt alias: eshop.conversion — Pro+ conversion CTAs. */
   'eshop_conversion',
-  'eshop_notify_email',
-  'eshop_notify_slack',
+  'notify_email',
+  'notify_team_chat',
   /** Prompt alias: eshop.sms_metered — assignable; seed/default OFF fail-closed. */
-  'eshop_sms_metered',
+  'notify_sms',
+  'notify_in_app',
+  'notify_desk_chime',
+  'notify_web_push',
+  'notify_messaging_app',
+  'notify_outbound_webhook',
+  /** Canonical child — E-shop hub Statistiky; FREE+OPEN keep-on with parent eshop. */
+  'eshop_stats',
   'catalog_administration',
   'product_barcode_administration',
   'audit_event_collection',
@@ -160,7 +167,7 @@ export const ENTITLEMENT_BLOCK_KEYS = [
 
 export type EntitlementBlockKey = (typeof ENTITLEMENT_BLOCK_KEYS)[number];
 
-export const TENANT_ENTITLEMENT_CATALOG_VERSION = 17 as const;
+export const TENANT_ENTITLEMENT_CATALOG_VERSION = 19 as const;
 export const TENANT_ENTITLEMENT_BLOCK_COUNT = ENTITLEMENT_BLOCK_KEYS.length;
 
 /** Self-serve commercial plan ladder (Package A). Organization/Enterprise is not in this enum. */

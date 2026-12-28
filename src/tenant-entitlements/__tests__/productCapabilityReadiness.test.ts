@@ -78,10 +78,14 @@ describe('productCapabilityMap', () => {
           blockKey as keyof typeof PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN
         ];
       if (excludedParent !== undefined) {
+        const parentCapabilityId = Array.isArray(excludedParent) ? excludedParent[0] : excludedParent;
         expect(attribution).toEqual({
           kind: 'readiness_excluded_child',
-          parentCapabilityId: excludedParent,
+          parentCapabilityId,
         });
+        if (Array.isArray(excludedParent)) {
+          expect(excludedParent).toEqual(expect.arrayContaining(['CAP-05', 'CAP-06']));
+        }
         expect(productCapabilityIdForEntitlementBlock(blockKey)).toBeUndefined();
         continue;
       }
@@ -338,7 +342,7 @@ describe('G8 CAP grid collapse', () => {
         mode: 'test',
       }),
     ).toBe(false);
-    expect(ENTITLEMENT_BLOCK_KEYS).toHaveLength(65);
+    expect(ENTITLEMENT_BLOCK_KEYS).toHaveLength(71);
   });
 
   it.each([

@@ -71,9 +71,15 @@ export function buildDefaultTenantScopeBaseline(): Partial<Record<EntitlementBlo
     // Pro+ children default hardOff / SMS soft-off.
     eshop: ON,
     eshop_conversion: HARD_OFF,
-    eshop_notify_email: HARD_OFF,
-    eshop_notify_slack: HARD_OFF,
-    eshop_sms_metered: OFF,
+    notify_email: HARD_OFF,
+    notify_team_chat: HARD_OFF,
+    notify_sms: OFF,
+    notify_in_app: HARD_OFF,
+    notify_desk_chime: HARD_OFF,
+    notify_web_push: HARD_OFF,
+    notify_messaging_app: HARD_OFF,
+    notify_outbound_webhook: HARD_OFF,
+    eshop_stats: ON,
     bank_account_providers: HARD_OFF,
     receipt_provider_overrides: HARD_OFF,
     team_management_core: OFF,
@@ -310,7 +316,48 @@ export function applyTenantScopeToSimpleStates(
   const implied = applySimpleStateDependencyImplications(withSurfaces);
   const clamped = clampSimpleStatesToProductionEnableAllowed(implied);
   const reImplied = applySimpleStateDependencyImplications(clamped);
-  return clampSimpleStatesToProductionEnableAllowed(reImplied);
+  const scoped = clampSimpleStatesToProductionEnableAllowed(reImplied);
+  return applyNotifyOrParentSimpleContract(scoped);
+}
+
+const NOTIFY_OR_PARENT_CHANNEL_KEYS = [
+  'notify_email',
+  'notify_team_chat',
+  'notify_in_app',
+  'notify_desk_chime',
+  'notify_web_push',
+  'notify_messaging_app',
+  'notify_outbound_webhook',
+] as const satisfies readonly EntitlementBlockKey[];
+
+/**
+ * Notify channels use OR parents (eshop | pickup cluster).
+ * Exactly one parent OPEN must not HARD_OFF notify_* solely because the other parent is OFF.
+ * Both OPEN keeps the packaged HARD_OFF default so operators opt in.
+ * SMS stays DEFAULT_OFF (`off`), never HARD_OFF, on those inverse fixtures.
+ */
+export function applyNotifyOrParentSimpleContract(
+  states: Partial<Record<EntitlementBlockKey, SimpleEntitlementState>>,
+): Partial<Record<EntitlementBlockKey, SimpleEntitlementState>> {
+  const result = { ...states };
+  const pickupOn =
+    result.order_pickup_infrastructure === 'on' ||
+    result.order_pickup_infrastructure === 'softOffVisible' ||
+    result.order_pickup_infrastructure === 'softOffHidden';
+  const eshopOn =
+    result.eshop === 'on' || result.eshop === 'softOffVisible' || result.eshop === 'softOffHidden';
+  if (pickupOn === eshopOn) {
+    return result;
+  }
+  for (const key of NOTIFY_OR_PARENT_CHANNEL_KEYS) {
+    if (result[key] === 'hardOff' || result[key] === 'off' || result[key] === undefined) {
+      result[key] = 'on';
+    }
+  }
+  if (result.notify_sms === 'hardOff' || result.notify_sms === undefined) {
+    result.notify_sms = 'off';
+  }
+  return result;
 }
 
 export function inferAllowedPurposesFromSimpleStates(

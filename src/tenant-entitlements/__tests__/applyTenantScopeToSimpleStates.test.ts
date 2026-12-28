@@ -307,10 +307,54 @@ describe('isTenantScopeLockedBlock', () => {
   it('eshop default ON (FREE keep-on; shipping part of pack); Pro+ eshop children / SMS / GROWTH children stay off', () => {
     const both = applyTenantScopeToSimpleStates('BOTH', 'BOTH');
     expect(both.eshop).toBe('on');
+    expect(both.eshop_stats).toBe('on');
     expect(both.eshop_conversion).toBe('hardOff');
-    expect(both.eshop_notify_email).toBe('hardOff');
-    expect(both.eshop_notify_slack).toBe('hardOff');
-    expect(both.eshop_sms_metered).toBe('off');
+    expect(both.notify_email).toBe('hardOff');
+    expect(both.notify_team_chat).toBe('hardOff');
+    expect(both.notify_sms).toBe('off');
+    expect(both.notify_in_app).toBe('hardOff');
+    expect(both.notify_desk_chime).toBe('hardOff');
+    expect(both.notify_web_push).toBe('hardOff');
+    expect(both.notify_messaging_app).toBe('hardOff');
+    expect(both.notify_outbound_webhook).toBe('hardOff');
+  });
+
+  it('eshop OPEN and pickup cluster OFF keeps notify_* OPEN instead of HARD_OFF solely because pickup is OFF', () => {
+    const eshopOnly = applyTenantScopeToSimpleStates('BOTH', 'BOTH', {
+      eshop: 'on',
+      order_pickup_infrastructure: 'off',
+    });
+    expect(eshopOnly.eshop).toBe('on');
+    expect(eshopOnly.order_pickup_infrastructure).toBe('off');
+    expect(eshopOnly.notify_email).toBe('on');
+    expect(eshopOnly.notify_team_chat).toBe('on');
+    expect(eshopOnly.notify_in_app).toBe('on');
+    expect(eshopOnly.notify_desk_chime).toBe('on');
+    expect(eshopOnly.notify_web_push).toBe('on');
+    expect(eshopOnly.notify_messaging_app).toBe('on');
+    expect(eshopOnly.notify_outbound_webhook).toBe('on');
+    expect(eshopOnly.notify_sms).toBe('off');
+  });
+
+  it('pickup-cluster OPEN and eshop OFF keeps notify_* OPEN instead of HARD_OFF solely because eshop is OFF', () => {
+    const pickupOnly = applyTenantScopeToSimpleStates('BOTH', 'BOTH', {
+      eshop: 'off',
+      order_pickup_infrastructure: 'on',
+    });
+    expect(pickupOnly.eshop).toBe('off');
+    expect(pickupOnly.order_pickup_infrastructure).toBe('on');
+    expect(pickupOnly.notify_email).toBe('on');
+    expect(pickupOnly.notify_team_chat).toBe('on');
+    expect(pickupOnly.notify_in_app).toBe('on');
+    expect(pickupOnly.notify_desk_chime).toBe('on');
+    expect(pickupOnly.notify_web_push).toBe('on');
+    expect(pickupOnly.notify_messaging_app).toBe('on');
+    expect(pickupOnly.notify_outbound_webhook).toBe('on');
+    expect(pickupOnly.notify_sms).toBe('off');
+  });
+
+  it('keeps GROWTH children HARD_OFF and scheduled_pickup ON on BOTH baseline', () => {
+    const both = applyTenantScopeToSimpleStates('BOTH', 'BOTH');
     expect(both.bank_account_providers).toBe('hardOff');
     expect(both.receipt_provider_overrides).toBe('hardOff');
     // Technical baseline — scheduled_pickup stays ON; commercial DENY handles FREE under ENFORCE.

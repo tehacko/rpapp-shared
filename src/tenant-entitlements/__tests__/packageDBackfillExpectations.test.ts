@@ -41,10 +41,10 @@ const PACKAGE_D_TECHNICAL_BACKFILL_DERIVATION = {
 } as const satisfies Record<(typeof PACKAGE_D_BACKFILL_TARGETS)[number], string>;
 
 describe('Package D D0 technical backfill expectations', () => {
-  it('pins catalog v17/65 so D0 targets remain present as keys (cumulative after E)', () => {
-    expect(TENANT_ENTITLEMENT_CATALOG_VERSION).toBe(17);
-    expect(TENANT_ENTITLEMENT_BLOCK_COUNT).toBe(65);
-    expect(ENTITLEMENT_BLOCK_KEYS).toHaveLength(65);
+  it('pins catalog v19/71 so D0 targets remain present as keys (cumulative after E)', () => {
+    expect(TENANT_ENTITLEMENT_CATALOG_VERSION).toBe(19);
+    expect(TENANT_ENTITLEMENT_BLOCK_COUNT).toBe(71);
+    expect(ENTITLEMENT_BLOCK_KEYS).toHaveLength(71);
     for (const target of PACKAGE_D_BACKFILL_TARGETS) {
       expect(ENTITLEMENT_BLOCK_KEYS).toContain(target);
     }

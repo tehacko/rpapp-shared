@@ -8,20 +8,20 @@ import {
 } from '../catalog.js';
 
 describe('tenant entitlement catalog', () => {
-  it('contains exactly 65 blocks', () => {
-    expect(TENANT_ENTITLEMENT_BLOCK_COUNT).toBe(65);
-    expect(TENANT_ENTITLEMENT_BLOCK_CATALOG).toHaveLength(65);
-    expect(ENTITLEMENT_BLOCK_KEYS).toHaveLength(65);
+  it('contains exactly 71 blocks', () => {
+    expect(TENANT_ENTITLEMENT_BLOCK_COUNT).toBe(71);
+    expect(TENANT_ENTITLEMENT_BLOCK_CATALOG).toHaveLength(71);
+    expect(ENTITLEMENT_BLOCK_KEYS).toHaveLength(71);
   });
 
-  it('uses catalog version 17 with marketing_qr_console GROWTH console', () => {
-    expect(TENANT_ENTITLEMENT_CATALOG_VERSION).toBe(17);
+  it('uses catalog version 19 with marketing_qr_console GROWTH console', () => {
+    expect(TENANT_ENTITLEMENT_CATALOG_VERSION).toBe(19);
   });
 
   it('has unique blockKeys matching ENTITLEMENT_BLOCK_KEYS order', () => {
     const keysFromCatalog = TENANT_ENTITLEMENT_BLOCK_CATALOG.map((entry) => entry.blockKey);
     expect(keysFromCatalog).toEqual([...ENTITLEMENT_BLOCK_KEYS]);
-    expect(new Set(keysFromCatalog).size).toBe(65);
+    expect(new Set(keysFromCatalog).size).toBe(71);
   });
 
   it('includes tenant_brand_kit as CONDITIONAL default-off under tenant_ops_settings', () => {
@@ -64,15 +64,25 @@ describe('tenant entitlement catalog', () => {
     expect(eshop.notes).toMatch(/part of this pack/i);
     expect(isEntitlementBlockKey('shipping_light')).toBe(false);
 
-    for (const childKey of [
-      'eshop_conversion',
-      'eshop_notify_email',
-      'eshop_notify_slack',
-      'eshop_sms_metered',
-    ] as const) {
+    for (const childKey of ['eshop_conversion', 'eshop_stats'] as const) {
       const child = getEntitlementBlockCatalogEntry(childKey);
       expect(child.blockClass).toBe('CONDITIONAL');
       expect(child.parentKeys).toEqual(['eshop']);
+    }
+    for (const childKey of [
+      'notify_email',
+      'notify_team_chat',
+      'notify_sms',
+      'notify_in_app',
+      'notify_desk_chime',
+      'notify_web_push',
+      'notify_messaging_app',
+      'notify_outbound_webhook',
+    ] as const) {
+      const child = getEntitlementBlockCatalogEntry(childKey);
+      expect(child.blockClass).toBe('CONDITIONAL');
+      expect(child.parentKeys).toEqual(['eshop', 'order_pickup_infrastructure']);
+      expect(child.parentOperator).toBe('OR');
     }
 
     const bankProviders = getEntitlementBlockCatalogEntry('bank_account_providers');

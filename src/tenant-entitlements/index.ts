@@ -249,6 +249,7 @@ export {
   productCapabilityDisplayForEntitlementBlock,
   productCapabilityIdForEntitlementBlock,
   readinessExcludedParentCapabilityIdForEntitlementBlock,
+  readinessExcludedParentCapabilityIdsForEntitlementBlock,
 } from './productCapabilityMap.js';
 
 export type {

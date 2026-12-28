@@ -1,5 +1,5 @@
 /**
- * Authoritative tenant entitlement block catalog — 65 blocks / catalogVersion 17 (§6.3).
+ * Authoritative tenant entitlement block catalog — 71 blocks / catalogVersion 19 (§6.3).
  * Code catalogVersion must stay in sync with DB seed (ENT-PR-01).
  */
 import type {
@@ -72,7 +72,7 @@ export const TENANT_ENTITLEMENT_BLOCK_CATALOG: readonly EntitlementBlockCatalogE
     parentKeys: [],
     adminNavSectionId: 'eshop',
     notes:
-      'Canonical e-shop pack (alias eshop.basic) — FREE+OPEN; shipping / Dodací politika is part of this pack (CapMap G-13 → eshop only). Parent of eshop_conversion / eshop_notify_email / eshop_notify_slack / eshop_sms_metered. Not a sales point / not physical. Customer boot twin: VITE_CUSTOMER_ESHOPS_NAV_ENABLED (dual-deploy minimal=false / full V1B=true; see rpapp-customer/.env.example)',
+      'Canonical e-shop pack (alias eshop.basic) — FREE+OPEN; shipping / Dodací politika is part of this pack (CapMap G-13 → eshop only). Parent of eshop_conversion / eshop_stats. Channel-generic notify_* children use parentKeys eshop OR order_pickup_infrastructure. Not a sales point / not physical. Customer boot twin: VITE_CUSTOMER_ESHOPS_NAV_ENABLED (dual-deploy minimal=false / full V1B=true; see rpapp-customer/.env.example)',
   },
   {
     blockKey: 'eshop_conversion',
@@ -82,25 +82,75 @@ export const TENANT_ENTITLEMENT_BLOCK_CATALOG: readonly EntitlementBlockCatalogE
       'Canonical child (alias eshop.conversion) — Pro+ soft CTAs (customer D2 / kiosk D5). Child of eshop; Free OFF',
   },
   {
-    blockKey: 'eshop_notify_email',
+    blockKey: 'notify_email',
     blockClass: 'CONDITIONAL',
-    parentKeys: ['eshop'],
+    parentKeys: ['eshop', 'order_pickup_infrastructure'],
+    parentOperator: 'OR',
     notes:
-      'Canonical child — E-shop email notify; Pro+ OPEN; Free hide/disable; child of eshop',
+      'Channel-generic email notify for E-shop or physical-sale; Pro+ OPEN; Free hide/disable; parentOperator OR',
   },
   {
-    blockKey: 'eshop_notify_slack',
+    blockKey: 'notify_team_chat',
     blockClass: 'CONDITIONAL',
-    parentKeys: ['eshop'],
+    parentKeys: ['eshop', 'order_pickup_infrastructure'],
+    parentOperator: 'OR',
     notes:
-      'Canonical child — E-shop Slack notify; Pro+ OPEN; Free hide/disable; child of eshop',
+      'Channel-generic team-chat notify for E-shop or physical-sale; Pro+ OPEN; Free hide/disable; parentOperator OR',
   },
   {
-    blockKey: 'eshop_sms_metered',
+    blockKey: 'notify_sms',
+    blockClass: 'CONDITIONAL',
+    parentKeys: ['eshop', 'order_pickup_infrastructure'],
+    parentOperator: 'OR',
+    notes:
+      'Channel-generic SMS notify — assignable Pro+; DEFAULT_OFF / seed fail-closed OFF (kill-switch + ledger); parentOperator OR',
+  },
+  {
+    blockKey: 'notify_in_app',
+    blockClass: 'CONDITIONAL',
+    parentKeys: ['eshop', 'order_pickup_infrastructure'],
+    parentOperator: 'OR',
+    notes:
+      'Channel-generic in-app notify for E-shop or physical-sale; parentOperator OR',
+  },
+  {
+    blockKey: 'notify_desk_chime',
+    blockClass: 'CONDITIONAL',
+    parentKeys: ['eshop', 'order_pickup_infrastructure'],
+    parentOperator: 'OR',
+    notes:
+      'Channel-generic desk-chime notify for E-shop or physical-sale; parentOperator OR',
+  },
+  {
+    blockKey: 'notify_web_push',
+    blockClass: 'CONDITIONAL',
+    parentKeys: ['eshop', 'order_pickup_infrastructure'],
+    parentOperator: 'OR',
+    notes:
+      'Channel-generic web-push notify for E-shop or physical-sale; parentOperator OR',
+  },
+  {
+    blockKey: 'notify_messaging_app',
+    blockClass: 'CONDITIONAL',
+    parentKeys: ['eshop', 'order_pickup_infrastructure'],
+    parentOperator: 'OR',
+    notes:
+      'Channel-generic messaging-app notify for E-shop or physical-sale; parentOperator OR',
+  },
+  {
+    blockKey: 'notify_outbound_webhook',
+    blockClass: 'CONDITIONAL',
+    parentKeys: ['eshop', 'order_pickup_infrastructure'],
+    parentOperator: 'OR',
+    notes:
+      'Channel-generic outbound-webhook notify for E-shop or physical-sale; parentOperator OR',
+  },
+  {
+    blockKey: 'eshop_stats',
     blockClass: 'CONDITIONAL',
     parentKeys: ['eshop'],
     notes:
-      'Canonical child (alias eshop.sms_metered) — assignable Pro+; DEFAULT_OFF / seed fail-closed OFF (Phase1 kill-switch + ledger; no provider)',
+      'Canonical child — E-shop hub Statistiky tab + admin stats APIs. FREE+OPEN keep-on with parent eshop; operator-toggleable independently. Missing policy row heals On when eshop is runtime-active so existing tenants keep Statistiky.',
   },
   {
     blockKey: 'catalog_administration',

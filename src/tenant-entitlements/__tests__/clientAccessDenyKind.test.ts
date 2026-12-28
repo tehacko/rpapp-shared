@@ -26,10 +26,10 @@ const NON_UPGRADE_STATES: readonly ClientAccessPresentationState[] = [
 ];
 
 describe('clientAccessDenyKind (Package F f0-shared-deny-kind)', () => {
-  it('pins catalog v17/65 — deny kinds add no block keys', () => {
-    expect(TENANT_ENTITLEMENT_CATALOG_VERSION).toBe(17);
-    expect(TENANT_ENTITLEMENT_BLOCK_COUNT).toBe(65);
-    expect(ENTITLEMENT_BLOCK_KEYS).toHaveLength(65);
+    it('pins catalog v19/71 — deny kinds add no block keys', () => {
+    expect(TENANT_ENTITLEMENT_CATALOG_VERSION).toBe(19);
+    expect(TENANT_ENTITLEMENT_BLOCK_COUNT).toBe(71);
+    expect(ENTITLEMENT_BLOCK_KEYS).toHaveLength(71);
     expect(CLIENT_ACCESS_DENY_KINDS).toEqual([
       'COMMERCIAL',
       'READINESS',

@@ -91,7 +91,8 @@ export function normalizeProductCollectionMode(
 export interface AdminFulfillmentListItem {
   readonly id: number;
   readonly transactionId: number;
-  readonly salesPointId: number;
+  readonly salesPointId: number | null;
+  readonly orderCommerceChannel: 'SALES_POINT';
   readonly pickupPointId: number | null;
   readonly pickupPointName: string | null;
   readonly status: OrderFulfillmentStatus;
@@ -130,7 +131,7 @@ export interface AdminPendingOrderItem {
   readonly paymentId: string;
   readonly amount: number;
   readonly currency: string;
-  readonly salesPointId: number;
+  readonly salesPointId: number | null;
   readonly salesPointName: string | null;
   readonly purposeType: TxPurposeType;
   readonly productCollectionMode: AdminOrderCollectionMode | null;

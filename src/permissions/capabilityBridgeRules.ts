@@ -135,10 +135,8 @@ const BRIDGE_TARGET_BY_SOURCE = new Map<string, readonly string[]>([
     'tenant.kiosks.view',
     ['tenant.pickupPoints.read'],
   ],
-  [
-    'tenant.orders.complete',
-    ['tenant.orders.fulfill.read', 'tenant.orders.fulfill.update'],
-  ],
+  // F25.7 — complete and fulfill stay split. Complete-only staff settle/inspect Objednávky
+  // and must not inherit Výdej read/update.
   // E-shop hub — legacy physical inventory grants authorize CapMap `tenant.eshop.*` (BE legacyAuthorizationKeys).
   ['ops:inventory:read', ['tenant.eshop.read']],
   ['ops:inventory:manage', ['tenant.eshop.manage', 'tenant.eshop.read']],

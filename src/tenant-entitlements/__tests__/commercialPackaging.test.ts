@@ -12,10 +12,10 @@ import {
 } from '../index.js';
 
 describe('commercialPackaging (Package A)', () => {
-  it('maps every current entitlement block key exactly once (A-AC-01 / SoT v17/65)', () => {
-    expect(ENTITLEMENT_BLOCK_KEYS).toHaveLength(65);
-    expect(TENANT_ENTITLEMENT_BLOCK_COUNT).toBe(65);
-    expect(Object.keys(COMMERCIAL_PACKAGING)).toHaveLength(65);
+  it('maps every current entitlement block key exactly once (A-AC-01 / SoT v19/71)', () => {
+    expect(ENTITLEMENT_BLOCK_KEYS).toHaveLength(71);
+    expect(TENANT_ENTITLEMENT_BLOCK_COUNT).toBe(71);
+    expect(Object.keys(COMMERCIAL_PACKAGING)).toHaveLength(71);
     for (const key of ENTITLEMENT_BLOCK_KEYS) {
       expect(COMMERCIAL_PACKAGING[key]).toBeDefined();
       expect(COMMERCIAL_PACKAGING[key].commercialPlacements.length).toBeGreaterThan(0);
@@ -24,8 +24,8 @@ describe('commercialPackaging (Package A)', () => {
     }
   });
 
-  it('keeps catalog version 17 (marketing_qr_console GROWTH console)', () => {
-    expect(TENANT_ENTITLEMENT_CATALOG_VERSION).toBe(17);
+  it('keeps catalog version 19 (marketing_qr_console GROWTH console)', () => {
+    expect(TENANT_ENTITLEMENT_CATALOG_VERSION).toBe(19);
   });
 
   it('Mission W4: marketing_qr_console is GROWTH OPEN; analytics_overview stays PRO', () => {
@@ -236,11 +236,26 @@ describe('commercialPackaging (Package A)', () => {
     for (const plan of COMMERCIAL_PLAN_IDS) {
       expect(evaluateCommercialPackageDecision(plan, COMMERCIAL_PACKAGING.eshop)).toBe('ALLOW');
     }
+    expect(COMMERCIAL_PACKAGING.eshop_stats).toMatchObject({
+      commercialPlacements: ['FREE'],
+      alignmentStatus: 'ALIGNED',
+      sellabilityStatus: 'OPEN',
+    });
+    for (const plan of COMMERCIAL_PLAN_IDS) {
+      expect(evaluateCommercialPackageDecision(plan, COMMERCIAL_PACKAGING.eshop_stats)).toBe(
+        'ALLOW',
+      );
+    }
     for (const key of [
       'eshop_conversion',
-      'eshop_notify_email',
-      'eshop_notify_slack',
-      'eshop_sms_metered',
+      'notify_email',
+      'notify_team_chat',
+      'notify_sms',
+      'notify_in_app',
+      'notify_desk_chime',
+      'notify_web_push',
+      'notify_messaging_app',
+      'notify_outbound_webhook',
     ] as const) {
       expect(COMMERCIAL_PACKAGING[key]).toMatchObject({
         commercialPlacements: ['PRO'],

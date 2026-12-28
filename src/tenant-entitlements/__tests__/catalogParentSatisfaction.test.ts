@@ -426,4 +426,18 @@ describe('areEntitlementBlockParentsSatisfiedBy', () => {
     ).toBe(true);
     expect(areEntitlementBlockParentsSatisfiedBy('staff_pickup_scan', () => false)).toBe(false);
   });
+
+  it('keeps notify_* OPEN when either eshop or pickup cluster is runtime-active (OR parent)', () => {
+    expect(
+      areEntitlementBlockParentsSatisfiedBy('notify_email', (key) => key === 'eshop'),
+    ).toBe(true);
+    expect(
+      areEntitlementBlockParentsSatisfiedBy(
+        'notify_email',
+        (key) => key === 'order_pickup_infrastructure',
+      ),
+    ).toBe(true);
+    expect(areEntitlementBlockParentsSatisfiedBy('notify_email', () => false)).toBe(false);
+    expect(getEntitlementBlockCatalogEntry('notify_team_chat').parentOperator).toBe('OR');
+  });
 });

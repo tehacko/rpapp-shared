@@ -1,5 +1,5 @@
 /**
- * Package A/C/D/E — commercial packaging map for current catalog (65 keys / v17).
+ * Package A/C/D/E — commercial packaging map for current catalog (71 keys / v19).
  * Package C: analytics umbrella NON_COMMERCIAL; analytics_basic FREE; overview PRO;
  * explore GROWTH+DO_NOT_SELL; marketing_qr_console GROWTH OPEN. Package D: inventory/audit/team ops splits ALIGNED.
  * Package E: donation_recurring PRO+VALIDATE; tenant_ops_automation / restock_alerts PRO OPEN.
@@ -7,8 +7,8 @@
  * FREE OPEN (yellow fixed — never plan-ladder DENY); bank_account_administration FREE + bank_account_providers GROWTH (multi-rail/terminal);
  * payment_rails_strategy owns provider attachments; receipt_delivery
  * NON_COMMERCIAL + receipt_provider_overrides GROWTH DO_NOT_SELL.
- * E-shop: eshop FREE OPEN (shipping / Dodací politika is part of the pack); conversion + notify
- * email/slack PRO OPEN; eshop_sms_metered PRO OPEN assignable default OFF (DEFAULT_OFF / seed
+ * E-shop: eshop FREE OPEN (shipping / Dodací politika is part of the pack); conversion + channel-generic
+ * notify_* PRO OPEN; notify_sms PRO OPEN assignable default OFF (DEFAULT_OFF / seed
  * fail-closed). No separate shipping_light block (dropped v16; CapMap G-13 → eshop only).
  * staff_pickup_scan FREE (§25 SPLIT closed vs scheduled_pickup PRO). Zero REFACTOR_REQUIRED.
  * Runtime commercial projection (always ENFORCE ceiling) is Package G — this map +
@@ -144,23 +144,59 @@ export const COMMERCIAL_PACKAGING = {
     'OPEN',
     'E-shop conversion CTAs (alias eshop.conversion) — Pro+ OPEN; Free OFF',
   ),
-  eshop_notify_email: rule(
+  notify_email: rule(
     ['PRO'],
     'ALIGNED',
     'OPEN',
-    'E-shop email notify — Pro+ OPEN; Free hide/disable',
+    'Channel-generic email notify — Pro+ OPEN; Free hide/disable',
   ),
-  eshop_notify_slack: rule(
+  notify_team_chat: rule(
     ['PRO'],
     'ALIGNED',
     'OPEN',
-    'E-shop Slack notify — Pro+ OPEN; Free hide/disable',
+    'Channel-generic team-chat notify — Pro+ OPEN; Free hide/disable',
   ),
-  eshop_sms_metered: rule(
+  notify_sms: rule(
     ['PRO'],
     'ALIGNED',
     'OPEN',
-    'E-shop SMS metered (alias eshop.sms_metered) — Pro+ assignable; DEFAULT_OFF / seed fail-closed OFF',
+    'Channel-generic SMS notify — Pro+ assignable; DEFAULT_OFF / seed fail-closed OFF',
+  ),
+  notify_in_app: rule(
+    ['PRO'],
+    'ALIGNED',
+    'OPEN',
+    'Channel-generic in-app notify — Pro+ OPEN; Free hide/disable',
+  ),
+  notify_desk_chime: rule(
+    ['PRO'],
+    'ALIGNED',
+    'OPEN',
+    'Channel-generic desk-chime notify — Pro+ OPEN; Free hide/disable',
+  ),
+  notify_web_push: rule(
+    ['PRO'],
+    'ALIGNED',
+    'OPEN',
+    'Channel-generic web-push notify — Pro+ OPEN; Free hide/disable',
+  ),
+  notify_messaging_app: rule(
+    ['PRO'],
+    'ALIGNED',
+    'OPEN',
+    'Channel-generic messaging-app notify — Pro+ OPEN; Free hide/disable',
+  ),
+  notify_outbound_webhook: rule(
+    ['PRO'],
+    'ALIGNED',
+    'OPEN',
+    'Channel-generic outbound-webhook notify — Pro+ OPEN; Free hide/disable',
+  ),
+  eshop_stats: rule(
+    ['FREE'],
+    'ALIGNED',
+    'OPEN',
+    'E-shop Statistiky — FREE+OPEN keep-on with parent eshop; operator-toggleable child',
   ),
   catalog_administration: rule(['FREE'], 'ALIGNED', 'OPEN', 'základní katalog'),
   product_barcode_administration: rule(
