@@ -9,7 +9,7 @@ import {
   evaluateCommercialPackageDecision,
   getCommercialPackagingRule,
 } from './commercialPackaging.js';
-import { isEntitlementBlockProductionEnableAllowed } from './productCapabilityReadiness.js';
+import { isEntitlementBlockProductionEnableAllowed } from './lock1ReadinessSsot.js';
 import { ENTITLEMENT_BLOCK_KEYS, type CommercialPlanId, type EntitlementBlockKey } from './types.js';
 
 /**

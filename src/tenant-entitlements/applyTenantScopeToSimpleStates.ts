@@ -1,5 +1,9 @@
 import { applySimpleStateDependencyImplications } from './applySimpleStateDependencyImplications.js';
-import { clampSimpleStatesToProductionEnableAllowed } from './productCapabilityReadiness.js';
+import {
+  clampSimpleStatesToProductionEnableAllowed,
+  resolveLock1EnableClampMode,
+  type Lock1EnableClampOptions,
+} from './lock1ReadinessSsot.js';
 import type { EntitlementBlockKey, SimpleEntitlementState } from './types.js';
 import type { TenantAllowedPurposes, TenantSurfaceScope } from './tenantScopeTypes.js';
 
@@ -306,6 +310,7 @@ export function applyTenantScopeToSimpleStates(
   allowedPurposes: TenantAllowedPurposes,
   surfaceScope: TenantSurfaceScope,
   current?: Partial<Record<EntitlementBlockKey, SimpleEntitlementState>>,
+  lock1?: Lock1EnableClampOptions,
 ): Partial<Record<EntitlementBlockKey, SimpleEntitlementState>> {
   const base = {
     ...buildDefaultTenantScopeBaseline(),
@@ -314,10 +319,22 @@ export function applyTenantScopeToSimpleStates(
   const withCommerce = applyAllowedPurposesToStates(allowedPurposes, base);
   const withSurfaces = applySurfaceScopeToStates(surfaceScope, withCommerce);
   const implied = applySimpleStateDependencyImplications(withSurfaces);
-  const clamped = clampSimpleStatesToProductionEnableAllowed(implied);
+  const clampOptions =
+    lock1 === undefined
+      ? undefined
+      : {
+          resolveOverride: lock1.resolveOverride,
+          lookupOverride: lock1.lookupOverride,
+          mode: resolveLock1EnableClampMode(lock1.mode),
+        };
+  const clamped = clampSimpleStatesToProductionEnableAllowed(implied, clampOptions);
   const reImplied = applySimpleStateDependencyImplications(clamped);
-  const scoped = clampSimpleStatesToProductionEnableAllowed(reImplied);
-  return applyNotifyOrParentSimpleContract(scoped);
+  const scoped = clampSimpleStatesToProductionEnableAllowed(reImplied, clampOptions);
+  // Notify OR-parent contract can reopen notify_* On after the prior clamp.
+  return clampSimpleStatesToProductionEnableAllowed(
+    applyNotifyOrParentSimpleContract(scoped),
+    clampOptions,
+  );
 }
 
 const NOTIFY_OR_PARENT_CHANNEL_KEYS = [

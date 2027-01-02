@@ -30,6 +30,18 @@ export function isEntitlementParentRuntimeActive(
 }
 
 /**
+ * Lock-1 parent-active predicate. A catalog parent is lock-1 active iff its
+ * lock-1 effective cell is READY on this surface × tenant mode.
+ * CORE_REQUIRED / CORE_IMMUTABLE are not always-on at lock 1.
+ */
+export function isLock1ParentActive(
+  _blockKey: EntitlementBlockKey,
+  isLock1Ready: (parentKey: EntitlementBlockKey) => boolean,
+): boolean {
+  return isLock1Ready(_blockKey);
+}
+
+/**
  * Core catalog parent-gate predicate. Callers supply how each parent is considered active
  * (SIMPLE states, axes map, recursive entitled, etc.).
  */

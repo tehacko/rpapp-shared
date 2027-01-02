@@ -176,11 +176,29 @@ export interface SalesPointPublicEntitlementCeiling {
   readonly pickupMirrorMode: boolean;
   /**
    * Package G §8.2 — opaque `ar1:…` invalidator (additive).
-   * Present when the tenant entitlement snapshot emits it. Kiosk product UX
-   * does not consume this (see PACKAGE_G_EVIDENCE kiosk regression note);
-   * customer/pickup deny-cache invalidators use surface entitlement endpoints.
+   * Present when the tenant entitlement snapshot emits it. Kiosk consumes this
+   * for immediate public-config invalidation after named-surface lock-1 apply.
    */
   readonly accessRevision?: string;
+  /** Tenant entitlement readiness mode. NODE_ENV never selects the grid. */
+  readonly entitlementReadinessMode?: 'PRODUCTION' | 'TEST';
+  /** Lock-1-applied CAP-02 donation on kiosk_kiosk_device. */
+  readonly donation?: SalesPointPublicEntitlementBlockPosture;
+  /** Lock-1-applied loyalty_program on kiosk_kiosk_device. */
+  readonly loyaltyProgram?: SalesPointPublicEntitlementBlockPosture;
+  /** Lock-1-applied promotions_program on kiosk_kiosk_device. */
+  readonly promotionsProgram?: SalesPointPublicEntitlementBlockPosture;
+  /** Lock-1-applied product_vending / CAP-01 on kiosk_kiosk_device. */
+  readonly productVending?: SalesPointPublicEntitlementBlockPosture;
+  /** Lock-1-applied eshop_conversion on kiosk_kiosk_device. */
+  readonly eshopConversion?: SalesPointPublicEntitlementBlockPosture;
+}
+
+/** Parse tenant mode from public-config ceiling. Unknown / omit → PRODUCTION. */
+export function parseSalesPointEntitlementReadinessMode(
+  raw: unknown,
+): 'PRODUCTION' | 'TEST' {
+  return raw === 'TEST' ? 'TEST' : 'PRODUCTION';
 }
 
 /** WS/SSE disconnect reason when surface or transport block is off (§12.3). */

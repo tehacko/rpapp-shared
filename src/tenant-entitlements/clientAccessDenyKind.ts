@@ -6,7 +6,6 @@
 
 export const CLIENT_ACCESS_DENY_KINDS = [
   'COMMERCIAL',
-  'READINESS',
   'TECHNICAL',
   'HARD_OFF',
 ] as const;
@@ -22,7 +21,6 @@ export type ClientAccessPresentationState =
   | 'AVAILABLE'
   | 'COMMERCIAL'
   | 'RBAC'
-  | 'READINESS'
   | 'TECHNICAL'
   | 'HARD_OFF'
   | 'TENANT_SCOPE'
@@ -77,11 +75,13 @@ export function collectClientAccessDenyKinds(
   const seen = new Set<ClientAccessDenyKind>();
   const out: ClientAccessDenyKind[] = [];
   for (const item of denials) {
-    if (!isClientAccessDenyKind(item.kind) || seen.has(item.kind)) {
+    const mappedKind =
+      (item.kind as string) === 'READINESS' ? 'TECHNICAL' : item.kind;
+    if (!isClientAccessDenyKind(mappedKind) || seen.has(mappedKind)) {
       continue;
     }
-    seen.add(item.kind);
-    out.push(item.kind);
+    seen.add(mappedKind);
+    out.push(mappedKind);
   }
   return out;
 }
@@ -93,7 +93,8 @@ export function collectClientAccessDenyKinds(
  * 1. `available` → AVAILABLE
  * 2. Auth/error axes when flagged: SECURITY → TENANT_SCOPE → RBAC → TRANSIENT
  *    (existing codes; F must not reclassify them as commercial)
- * 3. Among recognized wire kinds: HARD_OFF → READINESS → TECHNICAL → sole COMMERCIAL
+ * 3. Among recognized wire kinds: HARD_OFF → TECHNICAL → sole COMMERCIAL.
+ *    Leftover READINESS wire tokens map to TECHNICAL (lock-1 closed).
  * 4. Missing metadata / unrecognized kinds / mixed COMMERCIAL+other → UNKNOWN
  *
  * Upgrade CTA only when result is authoritatively COMMERCIAL alone
@@ -122,7 +123,9 @@ export function resolveClientAccessPresentation(
   const kindSet = new Set<ClientAccessDenyKind>();
   let hasUnrecognizedKind = false;
   for (const value of raw) {
-    if (isClientAccessDenyKind(value)) {
+    if (value === 'READINESS') {
+      kindSet.add('TECHNICAL');
+    } else if (isClientAccessDenyKind(value)) {
       kindSet.add(value);
     } else if (typeof value === 'string' && value.length > 0) {
       hasUnrecognizedKind = true;
@@ -134,9 +137,6 @@ export function resolveClientAccessPresentation(
   }
   if (kindSet.has('HARD_OFF')) {
     return 'HARD_OFF';
-  }
-  if (kindSet.has('READINESS')) {
-    return 'READINESS';
   }
   if (kindSet.has('TECHNICAL')) {
     return 'TECHNICAL';

@@ -55,6 +55,7 @@ export {
   areEntitlementBlockParentsSatisfied,
   areEntitlementBlockParentsSatisfiedBy,
   isEntitlementParentRuntimeActive,
+  isLock1ParentActive,
 } from './catalogParentSatisfaction.js';
 
 export {
@@ -250,9 +251,14 @@ export {
   productCapabilityIdForEntitlementBlock,
   readinessExcludedParentCapabilityIdForEntitlementBlock,
   readinessExcludedParentCapabilityIdsForEntitlementBlock,
+  isReadinessExcludedChildParentCapLockOpen,
+  catalogReadinessDisplayRows,
+  catalogReadinessRowsForCapability,
+  isIndependentlyEditableReadinessBlock,
 } from './productCapabilityMap.js';
 
 export type {
+  CatalogReadinessDisplayRow,
   ProductCapabilityDisplayAttribution,
   ProductCapabilityId,
 } from './productCapabilityMap.js';
@@ -271,17 +277,16 @@ export {
   getProductCapabilityReadiness,
   isPartnerApiNeverActivate,
   isProductCapabilityActivable,
-  isProductCapabilityProductionEnableAllowed,
-  isEntitlementBlockProductionEnableAllowed,
-  isProductCapabilityTestModeEnableAllowed,
-  isEntitlementBlockTestModeEnableAllowed,
   mergeReadinessCell,
-  clampSimpleStatesToProductionEnableAllowed,
-  collectDeniedProductionEnablePolicyRows,
   normalizeProductCapabilitySurface,
   resolveBlockProductCapabilityDenyKind,
   resolveProductReadinessMode,
   simpleEntitlementStateToProductReadiness,
+  remapLeftoverReadinessCell,
+  isProductCapabilityGridCell,
+  isDeprecatedProductCapabilityGridCell,
+  DEPRECATED_PRODUCT_CAPABILITY_GRID_CELLS,
+  READINESS_WRITE_REJECT_RECOVERY,
 } from './productCapabilityReadiness.js';
 
 export type {
@@ -296,8 +301,34 @@ export type {
   ProductCapabilitySurface,
   ProductReadinessMode,
   ProductReadinessSurface,
-  ProductionEnableDeniedPolicyRow,
+  DeprecatedProductCapabilityGridCell,
 } from './productCapabilityReadiness.js';
+
+export {
+  resolveEffectiveReadinessCell,
+  isReadinessLockOpen,
+  applyReadinessCeilingToBlockSnapshot,
+  lookupOverrideFromRows,
+  isProductCapabilityProductionEnableAllowed,
+  isEntitlementBlockProductionEnableAllowed,
+  isProductCapabilityTestModeEnableAllowed,
+  isEntitlementBlockTestModeEnableAllowed,
+  clampSimpleStatesToProductionEnableAllowed,
+  clampEntitlementPolicyRowsToLock1EnableAllowed,
+  clampEntitlementPolicyAxesToLock1EnableAllowed,
+  isEntitlementBlockLock1EnableAllowed,
+  resolveLock1EnableClampMode,
+  collectDeniedProductionEnablePolicyRows,
+} from './lock1ReadinessSsot.js';
+
+export type {
+  Lock1OverrideLookup,
+  ResolveEffectiveReadinessCellInput,
+  ProductionEnableDeniedPolicyRow,
+  Lock1EnableClampMode,
+  Lock1EnableClampOptions,
+  Lock1EnableClampPolicyRow,
+} from './lock1ReadinessSsot.js';
 
 export {
   resolveSalesPointEntitlementCeiling,

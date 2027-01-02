@@ -21,4 +21,7 @@ export type {
 
 export {
   SALES_POINT_PUBLIC_CONFIG_VERSION as KIOSK_PUBLIC_CONFIG_VERSION,
+  parseSalesPointEntitlementReadinessMode as parseKioskEntitlementReadinessMode,
 } from '../sales-point/salesPointPublicConfig.js';
+
+export type { SalesPointPublicEntitlementCeiling as KioskPublicEntitlementCeiling } from '../sales-point/salesPointPublicConfig.js';

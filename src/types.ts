@@ -159,7 +159,7 @@ export type SalesPointProductCollectionMode = ProductCollectionMode;
 /**
  * Fulfillment modality — orthogonal to {@link ProductCollectionMode}.
  * BAN: do not overload ProductCollectionMode with SHIPPING.
- * Expand-first M1 default PICKUP; SHIPPING paths require shippingLightEnabled.
+ * Expand-first M1 default PICKUP; SHIPPING paths require pack eshop.
  */
 export type OrderFulfillmentMode = 'PICKUP' | 'SHIPPING';
 

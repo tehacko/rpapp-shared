@@ -3,8 +3,10 @@
  *
  * Every catalog block is either:
  * - readiness-mapped to exactly one CAP, or
- * - a readiness-excluded commercial child (display affinity only), or
- * - supporting packs (unattributed) — residual display bucket (none expected after attribution).
+ * - a readiness-excluded commercial child (display affinity only; never AND-mapped).
+ *
+ * Unattributed residual is forbidden: a catalog key missing from both maps fails
+ * module load. Dual-parent notify_* children list every parent CAP id.
  *
  * bank_account_providers / eshop_* / sales_point_individual_settings stay off CAP-05/CAP-09
  * readiness maps so HARD_OFF / default-off children cannot false-NOT_READY the parent CAP.
@@ -180,6 +182,18 @@ export type ProductCapabilityDisplayAttribution =
     }
   | { readonly kind: 'unattributed' };
 
+/**
+ * Catalog-complete readiness display row. Dual-parent excluded children list every
+ * attributed parent CAP. First-parent display (`productCapabilityDisplayForEntitlementBlock`)
+ * is not sufficient for these rows.
+ */
+export type CatalogReadinessDisplayRow = {
+  readonly blockKey: EntitlementBlockKey;
+  readonly kind: 'mapped' | 'readiness_excluded_child';
+  readonly parentCapabilityIds: readonly ProductCapabilityId[];
+  readonly independentlyEditable: boolean;
+};
+
 const ALLOWED_BLOCK_KEYS = new Set<string>(ENTITLEMENT_BLOCK_KEYS);
 
 for (const [capabilityId, blockKeys] of Object.entries(PRODUCT_CAPABILITY_BLOCK_MAP)) {
@@ -267,9 +281,26 @@ export function readinessExcludedParentCapabilityIdForEntitlementBlock(
       blockKey as keyof typeof PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN
     ];
   if (typeof parent !== 'string') {
+    // Display affinity only. Lock-1 inherit uses
+    // readinessExcludedParentCapabilityIdsForEntitlementBlock (at-least-one READY).
     return parent[0];
   }
   return parent;
+}
+
+/**
+ * Dual-parent excluded children (notify_*) stay lock-1 open when at least one
+ * attributed parent CAP is READY. Single-parent children follow that CAP.
+ */
+export function isReadinessExcludedChildParentCapLockOpen(
+  blockKey: EntitlementBlockKey,
+  isParentCapReady: (capabilityId: ProductCapabilityId) => boolean,
+): boolean {
+  const parents = readinessExcludedParentCapabilityIdsForEntitlementBlock(blockKey);
+  if (parents.length === 0) {
+    return true;
+  }
+  return parents.some((capabilityId) => isParentCapReady(capabilityId));
 }
 
 export function readinessExcludedParentCapabilityIdsForEntitlementBlock(
@@ -292,7 +323,8 @@ export function readinessExcludedParentCapabilityIdsForEntitlementBlock(
 
 /**
  * Operator-facing attribution for every catalog block (mapped CAP, excluded child, or
- * Supporting packs / unattributed residual).
+ * Supporting packs / unattributed residual). First excluded parent only — dual-parent
+ * notify_* display rows must use catalogReadinessDisplayRows / parentCapabilityIds.
  */
 export function productCapabilityDisplayForEntitlementBlock(
   blockKey: EntitlementBlockKey,
@@ -306,4 +338,105 @@ export function productCapabilityDisplayForEntitlementBlock(
     return { kind: 'readiness_excluded_child', parentCapabilityId: parent };
   }
   return { kind: 'unattributed' };
+}
+
+function catalogReadinessDisplayRowForBlock(
+  blockKey: EntitlementBlockKey,
+): CatalogReadinessDisplayRow | undefined {
+  const mapped = productCapabilityIdForEntitlementBlock(blockKey);
+  if (mapped !== undefined) {
+    return Object.freeze({
+      blockKey,
+      kind: 'mapped',
+      parentCapabilityIds: Object.freeze([mapped]),
+      independentlyEditable: true,
+    });
+  }
+  const excludedParents = readinessExcludedParentCapabilityIdsForEntitlementBlock(blockKey);
+  if (excludedParents.length === 0) {
+    return undefined;
+  }
+  return Object.freeze({
+    blockKey,
+    kind: 'readiness_excluded_child',
+    parentCapabilityIds: Object.freeze([...excludedParents]),
+    independentlyEditable: false,
+  });
+}
+
+function unattributedCatalogBlockRecoveryMessage(
+  missingKeys: readonly EntitlementBlockKey[],
+): string {
+  const named = missingKeys.map((blockKey) => JSON.stringify(blockKey)).join(', ');
+  return (
+    `Catalog entitlement block ${named} is unattributed. ` +
+    `Add it to PRODUCT_CAPABILITY_BLOCK_MAP or PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN. ` +
+    `Recovery: assign each missing catalog key to exactly one CAP in PRODUCT_CAPABILITY_BLOCK_MAP, ` +
+    `or list it as a readiness-excluded child of the parent CAP id(s) in ` +
+    `PRODUCT_CAPABILITY_READINESS_EXCLUDED_CHILDREN (dual-parent children must list every parent), ` +
+    `then rebuild the shared package and restart consumers.`
+  );
+}
+
+const CATALOG_READINESS_DISPLAY_ROWS: readonly CatalogReadinessDisplayRow[] = (() => {
+  const rows: CatalogReadinessDisplayRow[] = [];
+  const missing: EntitlementBlockKey[] = [];
+  for (const blockKey of ENTITLEMENT_BLOCK_KEYS) {
+    const row = catalogReadinessDisplayRowForBlock(blockKey);
+    if (row === undefined) {
+      missing.push(blockKey);
+      continue;
+    }
+    rows.push(row);
+  }
+  if (missing.length > 0) {
+    throw new Error(unattributedCatalogBlockRecoveryMessage(missing));
+  }
+  return Object.freeze(rows);
+})();
+
+const CATALOG_READINESS_DISPLAY_ROW_BY_KEY: ReadonlyMap<
+  EntitlementBlockKey,
+  CatalogReadinessDisplayRow
+> = new Map(CATALOG_READINESS_DISPLAY_ROWS.map((row) => [row.blockKey, row]));
+
+/**
+ * Every ENTITLEMENT_BLOCK_KEYS entry with mapped vs excluded-child kind, all parent
+ * CAP ids, and independentlyEditable. Catalog order; identity is one catalog key.
+ */
+export function catalogReadinessDisplayRows(): readonly CatalogReadinessDisplayRow[] {
+  return CATALOG_READINESS_DISPLAY_ROWS;
+}
+
+/**
+ * Mapped blocks for that CAP plus excluded children attributed to it. Dual-parent
+ * notify_* appear under each parent CAP; identity remains one catalog key.
+ */
+export function catalogReadinessRowsForCapability(
+  capabilityId: ProductCapabilityId,
+): readonly CatalogReadinessDisplayRow[] {
+  const rows: CatalogReadinessDisplayRow[] = [];
+  for (const blockKey of PRODUCT_CAPABILITY_BLOCK_MAP[capabilityId]) {
+    const row = CATALOG_READINESS_DISPLAY_ROW_BY_KEY.get(blockKey);
+    if (row === undefined) {
+      throw new Error(unattributedCatalogBlockRecoveryMessage([blockKey]));
+    }
+    rows.push(row);
+  }
+  for (const row of CATALOG_READINESS_DISPLAY_ROWS) {
+    if (row.kind !== 'readiness_excluded_child') {
+      continue;
+    }
+    if (row.parentCapabilityIds.includes(capabilityId)) {
+      rows.push(row);
+    }
+  }
+  return rows;
+}
+
+/** True only for readiness-mapped blocks. Excluded children inherit and stay locked. */
+export function isIndependentlyEditableReadinessBlock(
+  blockKey: EntitlementBlockKey,
+): boolean {
+  return CATALOG_READINESS_DISPLAY_ROW_BY_KEY.get(blockKey)?.independentlyEditable === true;
 }

@@ -72,7 +72,7 @@ describe('applyTenantScopeToSimpleStates', () => {
     expect(states.staff_pickup_scan).toBe('off');
   });
 
-  it('infers surfaces from axis block states (donation PARTIAL stays off so purposes infer PRODUCT_ONLY)', () => {
+  it('infers surfaces from axis block states (donation NOT_READY stays off so purposes infer PRODUCT_ONLY)', () => {
     const states = applyTenantScopeToSimpleStates('BOTH', 'BOTH');
     expect(inferAllowedPurposesFromSimpleStates(states)).toBe('PRODUCT_ONLY');
     expect(inferSurfaceScopeFromSimpleStates(states)).toBe('BOTH');
@@ -142,7 +142,7 @@ describe('applyTenantScopeToSimpleStates', () => {
     ).toBe('hardOff');
   });
 
-  it('defaults donation off for BOTH (G8 CAP-02 PARTIAL cannot persist ENABLE)', () => {
+  it('defaults donation off for BOTH (G8 CAP-02 NOT_READY cannot persist ENABLE)', () => {
     expect(applyTenantScopeToSimpleStates('BOTH', 'CUSTOMER_ONLY').donation).toBe('off');
   });
 
@@ -417,9 +417,8 @@ describe('preserveHardOffSimpleStates', () => {
   });
 });
 
-describe('G8 PARTIAL cells stay off after applyTenantScopeToSimpleStates', () => {
+describe('G8 closed cells stay off after applyTenantScopeToSimpleStates', () => {
   // CAP-06 / CAP-08 / CAP-14 production READY — pickup ops + self-collect may persist ON.
-  // Keep only still-PARTIAL / NOT_READY mapped keys here.
   const G8_PARTIAL_ONLY_BLOCK_KEYS = [
     'donation',
     'bank_inbox_claims_api',
@@ -436,4 +435,14 @@ describe('G8 PARTIAL cells stay off after applyTenantScopeToSimpleStates', () =>
       expect(states[blockKey]).not.toBe('on');
     },
   );
+
+  it('notify OR-parent contract cannot reopen CAP-02 donation after lock-1 clamp', () => {
+    const pickupOnly = applyTenantScopeToSimpleStates('BOTH', 'BOTH', {
+      eshop: 'off',
+      order_pickup_infrastructure: 'on',
+      donation: 'on',
+    });
+    expect(pickupOnly.donation).not.toBe('on');
+    expect(pickupOnly.notify_email).toBe('on');
+  });
 });

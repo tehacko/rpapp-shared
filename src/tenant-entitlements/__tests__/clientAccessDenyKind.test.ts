@@ -16,7 +16,6 @@ import {
 const NON_UPGRADE_STATES: readonly ClientAccessPresentationState[] = [
   'AVAILABLE',
   'RBAC',
-  'READINESS',
   'TECHNICAL',
   'HARD_OFF',
   'TENANT_SCOPE',
@@ -32,7 +31,6 @@ describe('clientAccessDenyKind (Package F f0-shared-deny-kind)', () => {
     expect(ENTITLEMENT_BLOCK_KEYS).toHaveLength(71);
     expect(CLIENT_ACCESS_DENY_KINDS).toEqual([
       'COMMERCIAL',
-      'READINESS',
       'TECHNICAL',
       'HARD_OFF',
     ]);
@@ -40,7 +38,7 @@ describe('clientAccessDenyKind (Package F f0-shared-deny-kind)', () => {
 
   it('isClientAccessDenyKind accepts wire kinds only (RBAC/SECURITY/SCOPE/UNKNOWN are presentation axes)', () => {
     expect(isClientAccessDenyKind('COMMERCIAL')).toBe(true);
-    expect(isClientAccessDenyKind('READINESS')).toBe(true);
+    expect(isClientAccessDenyKind('READINESS')).toBe(false);
     expect(isClientAccessDenyKind('TECHNICAL')).toBe(true);
     expect(isClientAccessDenyKind('HARD_OFF')).toBe(true);
     expect(isClientAccessDenyKind('RBAC')).toBe(false);
@@ -59,9 +57,9 @@ describe('clientAccessDenyKind (Package F f0-shared-deny-kind)', () => {
     const denials: EntitlementDenialItem[] = [
       { blockKey: 'donation_recurring', kind: 'COMMERCIAL' },
       { blockKey: 'restock_alerts', kind: 'COMMERCIAL' },
-      { blockKey: 'analytics_overview', kind: 'READINESS' },
+      { blockKey: 'analytics_overview', kind: 'TECHNICAL' },
     ];
-    expect(collectClientAccessDenyKinds(denials)).toEqual(['COMMERCIAL', 'READINESS']);
+    expect(collectClientAccessDenyKinds(denials)).toEqual(['COMMERCIAL', 'TECHNICAL']);
     expect(collectClientAccessDenyKinds(null)).toEqual([]);
     expect(collectClientAccessDenyKinds(undefined)).toEqual([]);
     expect(collectClientAccessDenyKinds([])).toEqual([]);
@@ -95,11 +93,11 @@ describe('clientAccessDenyKind (Package F f0-shared-deny-kind)', () => {
     expect(shouldShowCommercialUpgradeCta(state)).toBe(true);
   });
 
-  it('sole READINESS → READINESS, no upgrade (F-AC-04)', () => {
+  it('leftover READINESS maps to TECHNICAL, no upgrade', () => {
     const state = resolveClientAccessPresentation({
       entitlementDenyKinds: ['READINESS'],
     });
-    expect(state).toBe('READINESS');
+    expect(state).toBe('TECHNICAL');
     expect(shouldShowCommercialUpgradeCta(state)).toBe(false);
   });
 
@@ -119,11 +117,11 @@ describe('clientAccessDenyKind (Package F f0-shared-deny-kind)', () => {
     expect(shouldShowCommercialUpgradeCta(state)).toBe(false);
   });
 
-  it('mixed COMMERCIAL+READINESS → READINESS (no upgrade) F-AC-42', () => {
+  it('mixed COMMERCIAL+leftover READINESS → TECHNICAL (no upgrade)', () => {
     const state = resolveClientAccessPresentation({
       entitlementDenyKinds: ['COMMERCIAL', 'READINESS'],
     });
-    expect(state).toBe('READINESS');
+    expect(state).toBe('TECHNICAL');
     expect(shouldShowCommercialUpgradeCta(state)).toBe(false);
   });
 
@@ -135,7 +133,7 @@ describe('clientAccessDenyKind (Package F f0-shared-deny-kind)', () => {
     expect(shouldShowCommercialUpgradeCta(state)).toBe(false);
   });
 
-  it('HARD_OFF beats COMMERCIAL and READINESS/TECHNICAL', () => {
+  it('HARD_OFF beats COMMERCIAL and TECHNICAL', () => {
     expect(
       resolveClientAccessPresentation({
         entitlementDenyKinds: ['COMMERCIAL', 'HARD_OFF'],
@@ -143,17 +141,17 @@ describe('clientAccessDenyKind (Package F f0-shared-deny-kind)', () => {
     ).toBe('HARD_OFF');
     expect(
       resolveClientAccessPresentation({
-        entitlementDenyKinds: ['READINESS', 'HARD_OFF', 'TECHNICAL'],
+        entitlementDenyKinds: ['TECHNICAL', 'HARD_OFF', 'TECHNICAL'],
       }),
     ).toBe('HARD_OFF');
   });
 
-  it('READINESS beats TECHNICAL when both present (non-commercial wins over commercial path)', () => {
+  it('leftover READINESS and TECHNICAL both present as TECHNICAL', () => {
     expect(
       resolveClientAccessPresentation({
         entitlementDenyKinds: ['TECHNICAL', 'READINESS'],
       }),
-    ).toBe('READINESS');
+    ).toBe('TECHNICAL');
   });
 
   it('RBAC axis wins over commercial kinds and never upgrades (F-AC-03/42)', () => {
@@ -254,11 +252,11 @@ describe('clientAccessDenyKind (Package F f0-shared-deny-kind)', () => {
     expect(shouldShowCommercialUpgradeCta(state)).toBe(true);
   });
 
-  it('triple mix COMMERCIAL+READINESS+TECHNICAL → READINESS (no upgrade)', () => {
+  it('triple mix COMMERCIAL+leftover READINESS+TECHNICAL → TECHNICAL (no upgrade)', () => {
     const state = resolveClientAccessPresentation({
       entitlementDenyKinds: ['COMMERCIAL', 'TECHNICAL', 'READINESS'],
     });
-    expect(state).toBe('READINESS');
+    expect(state).toBe('TECHNICAL');
     expect(shouldShowCommercialUpgradeCta(state)).toBe(false);
   });
 
@@ -292,12 +290,12 @@ describe('clientAccessDenyKind (Package F f0-shared-deny-kind)', () => {
   it('resolve from denial items via collectClientAccessDenyKinds (consumer path)', () => {
     const denials: EntitlementDenialItem[] = [
       { blockKey: 'donation_recurring', kind: 'COMMERCIAL' },
-      { blockKey: 'analytics_overview', kind: 'READINESS' },
+      { blockKey: 'analytics_overview', kind: 'TECHNICAL' },
     ];
     const state = resolveClientAccessPresentation({
       entitlementDenyKinds: collectClientAccessDenyKinds(denials),
     });
-    expect(state).toBe('READINESS');
+    expect(state).toBe('TECHNICAL');
     expect(shouldShowCommercialUpgradeCta(state)).toBe(false);
   });
 
@@ -323,8 +321,8 @@ describe('clientAccessDenyKind (Package F f0-shared-deny-kind)', () => {
     {
       surface: 'Customer',
       blockKey: 'donation_recurring',
-      input: { entitlementDenyKinds: ['READINESS'] as const },
-      presentation: 'READINESS' as const,
+      input: { entitlementDenyKinds: ['TECHNICAL'] as const },
+      presentation: 'TECHNICAL' as const,
       upgrade: false,
     },
     {

@@ -191,7 +191,7 @@ export type CommercialAlignmentStatus = (typeof COMMERCIAL_ALIGNMENT_STATUSES)[n
 /**
  * Sellability axis (Package A §3.3). DO_NOT_SELL / VALIDATE are not placements.
  * VALIDATE = secondary packaging hold (same DEFER family as DO_NOT_SELL) until cleared.
- * Not a substitute for runtime readiness READY/TEST/PARTIAL/NOT READY.
+ * Not a substitute for runtime readiness READY/NOT_READY/n_a.
  */
 export const SELLABILITY_STATUSES = [
   'NOT_APPLICABLE',
